@@ -1,0 +1,79 @@
+<div class="skilltree">
+  @if (view === 'categories') {
+    <div class="page-header">
+      <div>
+        <h2>Skill-Tree ⚔️</h2>
+        <p class="subtitle">Level up dein echtes Leben</p>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="glass-card stat-card">
+        <span class="stat-icon">🏆</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ svc.getTotalCompleted() }}</span>
+          <span class="stat-label">Skills gelernt</span>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-icon">📊</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ svc.getTotalSkills() }}</span>
+          <span class="stat-label">Skills gesamt</span>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-icon">⚡</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ svc.getTotalSkills() > 0 ? ((svc.getTotalCompleted() / svc.getTotalSkills()) * 100).toFixed(1) : 0 }}%</span>
+          <span class="stat-label">Fortschritt</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-grid">
+      @for (cat of svc.categories; track cat.id) {
+        <div class="glass-card category-card" (click)="openCategory(cat)">
+          <div class="cat-header">
+            <span class="cat-icon">{{ cat.icon }}</span>
+            <div class="cat-title">
+              <span class="cat-name">{{ cat.name }}</span>
+              <span class="cat-count">{{ cat.completed }} / {{ cat.total }}</span>
+            </div>
+          </div>
+          <div class="xp-bar">
+            <div class="xp-fill" [style.background]="cat.color" [style.width.%]="getProgress(cat)"></div>
+          </div>
+          <span class="xp-text">{{ getProgress(cat) }}% abgeschlossen</span>
+        </div>
+      }
+    </div>
+  }
+
+  @if (view === 'skills' && selectedCategory) {
+    <div class="page-header">
+      <div>
+        <h2>{{ selectedCategory.icon }} {{ selectedCategory.name }}</h2>
+        <p class="subtitle">{{ completedInCategory }} / {{ svc.skills.length }} gelernt</p>
+      </div>
+      <button class="btn btn-ghost" (click)="backToCategories()">← Zurück</button>
+    </div>
+
+    <div class="xp-bar big">
+      <div class="xp-fill" [style.background]="selectedCategory.color" [style.width.%]="svc.skills.length > 0 ? (completedInCategory / svc.skills.length * 100) : 0"></div>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Skill suchen..." />
+    </div>
+
+    <div class="skills-list">
+      @for (skill of filteredSkills; track skill.id) {
+        <div class="skill-item" [class.completed]="skill.completed" (click)="toggleSkill(skill.id)">
+          <span class="skill-check">{{ skill.completed ? '✓' : '' }}</span>
+          <span class="skill-name">{{ skill.name }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

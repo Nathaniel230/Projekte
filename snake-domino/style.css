@@ -1,0 +1,230 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+body {
+  color: #eee;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Layout: drei Spalten */
+.layout {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.sidebar,
+.legende {
+  width: 20%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.gameArea {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spielerEingabeName {
+  max-width: 40vw;
+}
+
+p,
+.spielerEingabe {
+  margin: 10px;
+}
+
+.nachrichten {
+  position: absolute;
+  font-size: 4.5vmin;
+  max-width: 55vmin;
+  line-height: 1.2;
+  pointer-events: none;
+  text-align: center;
+}
+
+.spielerEingabe {
+  position: absolute;
+  margin-top: 30vh;
+  text-align: center;
+}
+
+#game {
+  position: relative;
+  width: 60vmin;
+  height: 60vmin;
+  max-width: 70vw;
+  background: #000;
+  border: 2px solid #fff;
+}
+
+.center {
+  width: 60vmin;
+  height: 60vmin;
+  max-width: 70vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leaderboard {
+  background: #333;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 12px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.handysteuerung {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.handyKnopf {
+  font-size: x-large;
+  width: 2em;
+  height: 2em;
+  margin: 5px;
+}
+
+/* Legende */
+
+.legende h3 {
+  margin-bottom: 10px;
+}
+
+.legende strong {
+  display: block;
+  margin-top: 10px;
+}
+
+.legende ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.legende li {
+  margin: 5px 0;
+  display: flex;
+  align-items: center;
+}
+
+.farbe {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border: 1px solid #444;
+}
+
+.farbe.lime {
+  background: lime;
+}
+
+.farbe.orange {
+  background: orange;
+}
+
+.farbe.cyan {
+  background: cyan;
+}
+
+.farbe.magenta {
+  background: magenta;
+}
+
+.farbe.red {
+  background: red;
+}
+
+.farbe.yellow {
+  background: yellow;
+}
+
+.farbe.white {
+  background: white;
+}
+
+.farbe.pink {
+  background: pink;
+}
+
+.farbe.blue {
+  background: blue;
+}
+
+.farbe.brown {
+  background: brown;
+}
+
+.farbe.xbox {
+  color: black;
+  font-weight: bold;
+  text-align: center;
+  line-height: 20px;
+  font-size: 14px;
+}
+
+/* Mobile Optimierung */
+@media screen and (orientation: portrait),
+screen and (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sidebar,
+  .legende,
+  .gameArea {
+    width: 100%;
+    max-width: none;
+  }
+
+  .center {
+    width: 80vmin;
+    height: 80vmin;
+  }
+
+  #game {
+    width: 80vmin;
+    height: 80vmin;
+  }
+
+  .legende ul {
+    font-size: 14px;
+  }
+
+  .leaderboard {
+    max-height: 30vh;
+  }
+}
+
+.versteckt {
+  display: none;
+}
+
+.verstecktSuperPhase {
+  visibility: hidden;
+}
+.steuerung {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: #aaa;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "frontend-projekt",
+  "version": "1.0.0",
+  "description": "Frontend Projekt",
+  "scripts": {
+    "start": "parcel index.html",
+    "build": "parcel build index.html"
+  },
+  "author": "nathaniel",
+  "license": "ISC",
+  "devDependencies": {
+    "parcel": "^2.15.2"
+  }
+}

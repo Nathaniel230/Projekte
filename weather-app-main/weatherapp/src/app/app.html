@@ -1,0 +1,148 @@
+@if (isLoading()) {
+  <div class="loading-overlay">
+    <img src="/images/icon-loading.svg" alt="loading" class="loading-spinner">
+  </div>
+}
+
+<header class="header">
+  <div class="logo">
+    <img src="/images/logo.svg" alt="logo">
+  </div>
+  <div class="units-container" (click)="$event.stopPropagation()">
+    <div class="units" (click)="toggleUnitsDropdown()">
+      <img src="/images/icon-units.svg" alt="units">
+      {{ tempUnit() }} · {{ windUnit() }} · {{ precipUnit() }}
+      <img src="/images/icon-dropdown.svg" alt="dropdown">
+    </div>
+    @if (showUnitsDropdown()) {
+      <div class="units-dropdown">
+        <div class="units-section">
+          <div class="units-section-label">Temperature</div>
+          <div class="units-options">
+            <button [class.active]="units().celsius" (click)="setUnit('celsius', true)">°C</button>
+            <button [class.active]="!units().celsius" (click)="setUnit('celsius', false)">°F</button>
+          </div>
+        </div>
+        <div class="units-section">
+          <div class="units-section-label">Wind Speed</div>
+          <div class="units-options">
+            <button [class.active]="units().kmh" (click)="setUnit('kmh', true)">km/h</button>
+            <button [class.active]="!units().kmh" (click)="setUnit('kmh', false)">mph</button>
+          </div>
+        </div>
+        <div class="units-section">
+          <div class="units-section-label">Precipitation</div>
+          <div class="units-options">
+            <button [class.active]="units().mm" (click)="setUnit('mm', true)">mm</button>
+            <button [class.active]="!units().mm" (click)="setUnit('mm', false)">in</button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</header>
+
+<div class="container">
+  @if (hasError()) {
+    <!-- Fehlerzustand, z.B. wenn das PHP-Backend nicht läuft -->
+    <div class="error-state">
+      <img src="/images/icon-error.svg" alt="error">
+      <div class="maintext">Something went wrong</div>
+      <p>We couldn't connect to the server (API error). Please try again in a few moments.</p>
+      <button class="retry-button" (click)="retry()">
+        <img src="/images/icon-retry.svg" alt=""> Retry
+      </button>
+    </div>
+  } @else {
+    <div class="maintext">How's the sky looking today?</div>
+
+    <div class="search-container" (click)="$event.stopPropagation()">
+      <div class="search-wrapper">
+        <div class="search">
+          <img src="/images/icon-search.svg" alt="search">
+          <input class="search-text" [ngModel]="searchCity()" (ngModelChange)="onSearchInput($event)" (keyup.enter)="onSearch()" placeholder="Search for a place...">
+        </div>
+        <button class="search-button" (click)="onSearch()">Search</button>
+      </div>
+      @if (showSuggestions()) {
+        <div class="suggestions">
+          @for (place of suggestions(); track $index) {
+            <div class="suggestion-item" (click)="selectSuggestion(place)">
+              {{ place.name }}, {{ place.admin1 ? place.admin1 + ', ' : '' }}{{ place.country }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (noResults()) {
+      <div class="no-results">No search result found!</div>
+    }
+
+    <!-- Gespeicherte Lieblingsorte -->
+    @if (favorites().length > 0) {
+      <div class="favorites">
+        @for (favorite of favorites(); track favorite.name) {
+          <button class="favorite-chip" [class.active]="favorite.name === cityName()" (click)="openFavorite(favorite)">
+            ★ {{ favorite.name }}
+          </button>
+        }
+      </div>
+    }
+
+    <div class="weather-content">
+      <div class="weather-main">
+
+        <div class="bigscreen">
+          <div class="bigscreen-left">
+            <div class="bigscreen-city">
+              {{ cityName() }}
+              <button class="favorite-toggle" (click)="toggleFavorite()"
+                [attr.aria-label]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'"
+                [title]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'">
+                {{ isFavorite() ? '★' : '☆' }}
+              </button>
+            </div>
+            <div class="bigscreen-date">{{ todayDate }}</div>
+          </div>
+          <div class="bigscreen-right">
+            <img class="bigscreen-icon" [src]="current().icon" alt="weather">
+            <div class="bigscreen-temp">{{ current().temp }}</div>
+          </div>
+        </div>
+
+        <div class="weather-info">
+          <app-info-card label="Feels Like" [value]="current().feelsLike"></app-info-card>
+          <app-info-card label="Humidity" [value]="current().humidity"></app-info-card>
+          <app-info-card label="Wind" [value]="current().wind"></app-info-card>
+          <app-info-card label="Precipitation" [value]="current().precipitation"></app-info-card>
+        </div>
+
+        <div class="dailyforecasttext">Daily forecast</div>
+        <div class="daily-forecast">
+          @for (day of dailyForecasts(); track $index) {
+            <app-dailyforecast-card [day]="day.day" [icon]="day.icon" [high]="day.high" [low]="day.low"></app-dailyforecast-card>
+          }
+        </div>
+
+      </div>
+
+      <div class="hourly-forecast">
+        <div class="hourly-forecast-header">
+          <div class="hourlyforecasttext">Hourly forecast</div>
+          <select [ngModel]="selectedDayIndex()" (ngModelChange)="selectedDayIndex.set($event)" class="day-select">
+            @for (day of dailyForecasts(); track $index) {
+              <option [value]="$index">{{ day.day }}</option>
+            }
+          </select>
+        </div>
+        <div class="hourly-forecast-cards">
+          @for (hour of hourlyForecasts(); track $index) {
+            <app-hourlyforecast-card [time]="hour.time" [icon]="hour.icon" [temp]="hour.temp"></app-hourlyforecast-card>
+          }
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

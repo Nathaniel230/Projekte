@@ -1,0 +1,863 @@
+/* --- Matchbericht löschen Button --- */
+.matchbericht-delete-btn {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.matchbericht-delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* --- Navigation zentriert und modern --- */
+.navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #2563eb;
+    padding: 1.2rem 0 0.7rem 0;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 2px 12px #0001;
+}
+
+.navbar-logo {
+    margin-bottom: 0.5rem;
+}
+
+.navbar-title {
+    color: #fff;
+    font-size: 2.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar-list {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-link {
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.4rem 1.1rem;
+    border-radius: 8px;
+    transition: background 0.18s, color 0.18s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #1d4ed8;
+    color: #e0e7ff;
+}
+
+/* --- Verein Seite schöner --- */
+.verein-section {
+    max-width: 800px;
+    margin: 2.5rem auto;
+    padding: 2.5rem 2rem 2rem 2rem;
+    background: #f8fafc;
+    border-radius: 18px;
+    box-shadow: 0 2px 16px #0001;
+}
+
+.verein-title {
+    font-size: 2.3rem;
+    color: #2563eb;
+    font-weight: bold;
+    margin-bottom: 1.2rem;
+    text-align: center;
+}
+
+.verein-intro {
+    font-size: 1.15rem;
+    color: #374151;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.verein-sub {
+    font-size: 1.2rem;
+    color: #1e293b;
+    margin-top: 2rem;
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+}
+
+.verein-list {
+    font-size: 1.05rem;
+    color: #374151;
+    margin-bottom: 1.2rem;
+    padding-left: 1.2rem;
+}
+
+.verein-list.zweispaltig {
+    columns: 2;
+    column-gap: 2.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.verein-bildbox {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(90deg, #2563eb22 0%, #22d3ee22 100%);
+    border-radius: 12px;
+    margin-top: 2.5rem;
+}
+
+/* --- Toggle Button für Matchbericht erstellen --- */
+.matchbericht-create-toggle-btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    transition: background 0.2s;
+}
+
+.matchbericht-create-toggle-btn:hover {
+    background: #1d4ed8;
+}
+
+/* --- Matchbericht erstellen Formular --- */
+.matchbericht-create-form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.matchbericht-input-title {
+    flex: 1 1 200px;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+}
+
+.matchbericht-input-content {
+    flex: 2 1 300px;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+    min-width: 200px;
+}
+
+.matchbericht-create-btn {
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.matchbericht-create-btn:hover {
+    background: #16a34a;
+}
+
+/* --- Einzelner Matchbericht Detail --- */
+.matchbericht-detail-section {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px #0002;
+}
+
+.matchbericht-detail-title {
+    font-size: 2rem;
+    color: #2563eb;
+    margin-bottom: 1.2rem;
+    font-weight: bold;
+}
+
+.matchbericht-detail-content {
+    font-size: 1.15rem;
+    color: #374151;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.matchbericht-back-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.matchbericht-back-btn:hover {
+    background: #2563eb;
+}
+
+/* --- Matchberichte Styles --- */
+.matchberichte-section {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #f8fafc;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px #0001;
+}
+
+.matchberichte-title {
+    font-size: 2.2rem;
+    color: #2d3a4a;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.matchberichte-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.matchbericht-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0001;
+    padding: 1.5rem 2rem;
+    transition: box-shadow 0.2s;
+}
+
+.matchbericht-card:hover {
+    box-shadow: 0 4px 16px #0002;
+}
+
+.matchbericht-card-title {
+    font-size: 1.3rem;
+    color: #2563eb;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.matchbericht-card-content {
+    font-size: 1.05rem;
+    color: #374151;
+    line-height: 1.6;
+}
+
+.loading,
+.error {
+    text-align: center;
+    margin: 2rem;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+/* --- TeamsOverviewView Styles --- */
+.teams-overview-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+}
+
+.teams-title {
+    font-size: 2.2rem;
+    color: #2d3a4a;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.team-buttons-centered {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.team-select-btn.big {
+    padding: 2.2rem 3.5rem;
+    font-size: 2rem;
+    border-radius: 18px;
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 4px 16px #0002;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.team-select-btn.big:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+
+.create-player-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #10b981;
+    color: white;
+    font-size: 1rem;
+    margin: 0 10px 0 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+}
+
+.create-player-btn:hover {
+    background-color: #059669;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #fafafa;
+}
+
+header {
+    background-color: #f5f5f5;
+    text-align: center;
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.container {
+    display: flex;
+    flex: 1;
+}
+
+.sidebar {
+    width: 220px;
+    border-right: 1px solid #ccc;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #f9f9f9;
+}
+
+.sidebar button {
+    padding: 14px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    border: 1px solid #888;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar button:hover {
+    background-color: #e0e0e0;
+}
+
+.main {
+    flex: 1;
+    padding: 20px 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.top-controls input[type="text"] {
+    padding: 10px;
+    width: 220px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.top-controls button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3b82f6;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.top-controls button:hover {
+    background-color: #2563eb;
+}
+
+.spieler-info {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: #333;
+    width: 100%;
+}
+
+#list-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#list-message {
+    font-size: 16px;
+    color: #999;
+}
+
+.spieler-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+/* --- Vertikales Spieler-Grid für Mannschaften --- */
+.spieler-grid.spieler-grid-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+}
+
+.spieler-card {
+    border: 1px solid #aaa;
+    border-radius: 20px;
+    padding: 30px;
+    font-size: 1.2rem;
+    text-align: center;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.spieler-card:hover {
+    transform: scale(1.02);
+}
+
+/* --- Vertikale Spieler-Karten --- */
+.spieler-card.spieler-card-vertical {
+    width: 100%;
+    max-width: 420px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 1.3rem;
+    padding: 24px 32px;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px #0001;
+    background: #fff;
+    margin: 0 auto;
+}
+
+.pagination {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.pagination button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3b82f6;
+    color: white;
+    font-size: 1rem;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pagination button:hover {
+    background-color: #2563eb;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-box {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.overlay-box h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.overlay-box p {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    color: #333;
+}
+
+.overlay-box button {
+    margin: 0.3rem;
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.overlay-box button:hover {
+    background: #2563eb;
+}
+
+#edit-name {
+    width: 100%;
+    padding: 0.5em;
+    font-size: 1em;
+    margin-bottom: 0.75rem;
+    box-sizing: border-box;
+}
+
+#edit-desc {
+    box-sizing: border-box;
+    margin-bottom: 0.75rem;
+    width: 100%;
+    height: 120px;
+    resize: vertical;
+    padding: 0.5em;
+    font-size: 1em;
+}
+
+.active-grid .spieler-card {
+    transform: scale(1);
+    background-color: #fff;
+}
+
+
+.auth-container {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background-color: #fff;
+    text-align: center;
+}
+
+.auth-form input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #1e90ff;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.auth-btn:hover {
+    background-color: #187bcd;
+}
+
+.switch-btn {
+    margin-top: 1rem;
+    background: none;
+    border: none;
+    color: #1e90ff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* --- Navbar Styles --- */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #3b82f6;
+    padding: 0.5em 2em;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.logo-img {
+    height: 48px;
+    width: auto;
+    border-radius: 8px;
+    background: #fff;
+    padding: 2px;
+    box-shadow: 0 1px 4px #0002;
+}
+
+.navbar-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar-list {
+    display: flex;
+    gap: 2em;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 0.5em 0.7em;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #2563eb;
+}
+
+/* --- HomeView Styles --- */
+.home-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.home-title {
+    font-size: 2.5rem;
+    color: #2d3a4a;
+    margin-bottom: 0.5em;
+}
+
+.home-intro {
+    font-size: 1.2rem;
+    color: #444;
+    margin-bottom: 2em;
+}
+
+.home-info-box {
+    background: #f5f7fa;
+    border-radius: 12px;
+    padding: 1.5em;
+    box-shadow: 0 2px 8px #0001;
+    margin-bottom: 2em;
+}
+
+.home-info-text {
+    font-size: 1.1rem;
+    color: #2d3a4a;
+    margin: 0;
+}
+
+.home-news-title {
+    color: #3b82f6;
+    margin-top: 0;
+}
+
+.home-news-list {
+    list-style: none;
+    padding: 0;
+}
+
+.home-news-item {
+    margin-bottom: 1em;
+}
+
+.home-news-link {
+    font-weight: bold;
+    color: #2d3a4a;
+    text-decoration: none;
+}
+
+.home-news-date {
+    font-size: 0.95em;
+    color: #666;
+}
+
+.home-news-all {
+    color: #3b82f6;
+}
+
+/* --- Kontakt Styles --- */
+.kontakt-section {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.kontakt-title {
+    font-size: 2.2rem;
+    color: #2d3a4a;
+    margin-bottom: 1.2em;
+    text-align: center;
+}
+
+.kontakt-block {
+    margin-bottom: 2em;
+}
+
+.kontakt-sub {
+    color: #3b82f6;
+    font-size: 1.3rem;
+    margin-bottom: 0.7em;
+}
+
+.kontakt-person {
+    margin-bottom: 0.7em;
+    font-size: 1.08rem;
+    color: #222;
+}
+
+.kontakt-mail a {
+    color: #1e90ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.kontakt-mail a:hover {
+    text-decoration: underline;
+}
+
+/* --- Fix: Spieler-Header und Create-Button immer sichtbar --- */
+.spieler-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5em;
+}
+
+.spieler-create-btn {
+    padding: 16px 30px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    background: #ff0033 !important;
+    color: #fff !important;
+    border: 2px solid #000;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    z-index: 1000;
+    position: relative;
+}
+
+.spieler-create-btn:hover {
+    background: #c40024 !important;
+}
+
+.spieler-header-row {
+    min-height: 70px;
+    background: #fff !important;
+    z-index: 1000;
+    position: relative;
+}
+/* ---------- Spieler: Name + Position, Suche, Anzahl ---------- */
+
+.spieler-header-row {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.spieler-anzahl {
+    margin: 0;
+    color: #666;
+}
+
+.spieler-suche {
+    margin-left: auto;
+    padding: 0.6rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    font-size: 1rem;
+    min-width: 220px;
+}
+
+.spieler-suche:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.spieler-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    cursor: pointer;
+}
+
+.spieler-name {
+    font-weight: 600;
+}
+
+.spieler-position {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.spieler-leer {
+    color: #777;
+    text-align: center;
+}

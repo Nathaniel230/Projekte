@@ -1,0 +1,183 @@
+<div class="finance">
+  <div class="page-header">
+    <div>
+      <h2>Finanzen 💸</h2>
+      <p class="subtitle">Einnahmen, Ausgaben & Sparziele</p>
+    </div>
+    <button class="btn btn-primary" (click)="openAddForm()">+ Transaktion</button>
+  </div>
+
+  <!-- Month Nav -->
+  <div class="month-nav">
+    <button class="btn btn-ghost" (click)="prevMonth()">←</button>
+    <span class="month-label">{{ monthLabel }}</span>
+    <button class="btn btn-ghost" (click)="nextMonth()">→</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="glass-card stat-card income">
+      <span class="stat-icon">📈</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ svc.getTotalIncome().toFixed(2) }} CHF</span>
+        <span class="stat-label">Einnahmen</span>
+      </div>
+    </div>
+    <div class="glass-card stat-card expense">
+      <span class="stat-icon">📉</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ svc.getTotalExpenses().toFixed(2) }} CHF</span>
+        <span class="stat-label">Ausgaben</span>
+      </div>
+    </div>
+    <div class="glass-card stat-card" [class.positive]="svc.getBalance() >= 0" [class.negative]="svc.getBalance() < 0">
+      <span class="stat-icon">💰</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ svc.getBalance().toFixed(2) }} CHF</span>
+        <span class="stat-label">Bilanz</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Form -->
+  @if (showAddForm) {
+    <div class="glass-card add-form">
+      <div class="form-header">
+        <h3>Neue Transaktion</h3>
+        <button class="btn-icon" (click)="showAddForm = false">✕</button>
+      </div>
+      <div class="type-toggle">
+        <button [class.active]="newType === 'expense'" (click)="newType = 'expense'; onTypeChange()">Ausgabe</button>
+        <button [class.active]="newType === 'income'" (click)="newType = 'income'; onTypeChange()">Einnahme</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label>Betrag (CHF)</label>
+          <input type="number" [(ngModel)]="newAmount" placeholder="0.00" step="0.01" />
+        </div>
+        <div class="form-group flex-1">
+          <label>Kategorie</label>
+          <select [(ngModel)]="newCategory">
+            @for (cat of categories; track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group small">
+          <label>Datum</label>
+          <input type="date" [(ngModel)]="newDate" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Beschreibung</label>
+        <input type="text" [(ngModel)]="newDescription" placeholder="Optional..." />
+      </div>
+      <button class="btn btn-primary" (click)="saveTransaction()" [disabled]="newAmount <= 0">✓ Speichern</button>
+    </div>
+  }
+
+  <div class="grid-row">
+    <!-- Transactions -->
+    <div class="glass-card">
+      <h3>Transaktionen</h3>
+      @if (svc.transactions.length === 0) {
+        <p class="empty-text">Keine Transaktionen in diesem Monat.</p>
+      } @else {
+        <div class="transaction-list">
+          @for (t of svc.transactions; track t.id) {
+            <div class="transaction-item">
+              <div class="t-icon" [class.income]="t.type === 'income'" [class.expense]="t.type === 'expense'">
+                {{ t.type === 'income' ? '+' : '−' }}
+              </div>
+              <div class="t-info">
+                <span class="t-category">{{ t.category }}</span>
+                <span class="t-desc">{{ t.description || t.transaction_date }}</span>
+              </div>
+              <span class="t-amount" [class.income]="t.type === 'income'" [class.expense]="t.type === 'expense'">
+                {{ t.type === 'income' ? '+' : '−' }}{{ t.amount.toFixed(2) }} CHF
+              </span>
+              <button class="btn-icon small" (click)="deleteTransaction(t.id)">✕</button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-col">
+      <!-- Category Breakdown -->
+      <div class="glass-card">
+        <h3>Ausgaben nach Kategorie</h3>
+        @if (svc.getExpensesByCategory().length === 0) {
+          <p class="empty-text">Keine Ausgaben vorhanden.</p>
+        } @else {
+          <div class="category-breakdown">
+            @for (cat of svc.getExpensesByCategory(); track cat.category) {
+              <div class="cat-row">
+                <span class="cat-name">{{ cat.category }}</span>
+                <div class="cat-bar-wrap">
+                  <div class="cat-bar" [style.width.%]="(cat.amount / getMaxExpense()) * 100"></div>
+                </div>
+                <span class="cat-amount">{{ cat.amount.toFixed(2) }} CHF</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Savings Goals -->
+      <div class="glass-card">
+        <div class="section-header">
+          <h3>Sparziele</h3>
+          <button class="btn btn-sm btn-secondary" (click)="showAddSaving = !showAddSaving">+ Neu</button>
+        </div>
+
+        @if (showAddSaving) {
+          <div class="saving-add">
+            <div class="icon-picker">
+              @for (icon of savingIcons; track icon) {
+                <span class="icon-option" [class.selected]="newSavingIcon === icon" (click)="newSavingIcon = icon">{{ icon }}</span>
+              }
+            </div>
+            <input type="text" [(ngModel)]="newSavingName" placeholder="Sparziel (z.B. Urlaub)" />
+            <div class="saving-add-row">
+              <input type="number" [(ngModel)]="newSavingTarget" placeholder="Zielbetrag" />
+              <span>CHF</span>
+              <button class="btn btn-sm btn-primary" (click)="saveSavingsGoal()">Erstellen</button>
+            </div>
+          </div>
+        }
+
+        <div class="savings-list">
+          @for (goal of svc.savings; track goal.id) {
+            <div class="saving-item">
+              <div class="saving-header">
+                <span class="saving-icon">{{ goal.icon }}</span>
+                <div class="saving-info">
+                  <span class="saving-name">{{ goal.name }}</span>
+                  <span class="saving-progress-text">{{ goal.current_amount.toFixed(0) }} / {{ goal.target_amount.toFixed(0) }} CHF</span>
+                </div>
+                <span class="saving-pct">{{ getSavingsProgress(goal) }}%</span>
+              </div>
+              <div class="saving-bar">
+                <div class="saving-fill" [style.width.%]="getSavingsProgress(goal)"></div>
+              </div>
+              <div class="saving-actions">
+                @if (editingSavingId === goal.id) {
+                  <input type="number" [(ngModel)]="editSavingAmount" class="saving-input" step="0.01" />
+                  <button class="btn btn-sm btn-primary" (click)="saveEditSaving(goal)">✓</button>
+                } @else {
+                  <button class="btn btn-sm btn-ghost" (click)="startEditSaving(goal)">Betrag ändern</button>
+                }
+                <button class="btn-icon small" (click)="deleteSaving(goal.id)">🗑</button>
+              </div>
+            </div>
+          }
+          @if (svc.savings.length === 0 && !showAddSaving) {
+            <p class="empty-text">Noch keine Sparziele.</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

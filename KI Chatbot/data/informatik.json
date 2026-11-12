@@ -1,0 +1,769 @@
+[
+  {
+    "tag": "ki_allgemein",
+    "patterns": [
+      "Was ist künstliche Intelligenz?",
+      "Was ist KI?",
+      "Erklär mir KI",
+      "Was bedeutet künstliche Intelligenz?",
+      "Wie funktioniert künstliche Intelligenz?",
+      "Was kann KI heute?",
+      "Definition von KI",
+      "Ist KI gefährlich?",
+      "Was ist AI?"
+    ],
+    "responses": [
+      "Künstliche Intelligenz (KI) bedeutet, dass Computer Aufgaben lösen, für die man normalerweise menschliche Intelligenz braucht: Sprache verstehen, Bilder erkennen oder Entscheidungen treffen. Die meisten KIs heute lernen aus Beispielen, das nennt man Machine Learning."
+    ],
+    "more": "Man unterscheidet schwache KI, die eine einzelne Aufgabe gut kann (wie ich: Fragen einem Thema zuordnen), und die starke KI, die alles so gut wie ein Mensch kann. Die gibt es bis heute nicht.",
+    "suggestions": [
+      "Was ist Machine Learning?",
+      "Was ist ein neuronales Netz?",
+      "Erzähl mehr"
+    ]
+  },
+  {
+    "tag": "machine_learning",
+    "patterns": [
+      "Was ist Machine Learning?",
+      "Was ist maschinelles Lernen?",
+      "Wie lernen Computer?",
+      "Erklär mir Machine Learning",
+      "Unterschied zwischen KI und Machine Learning",
+      "Was bedeutet Training bei einer KI?",
+      "Was sind Trainingsdaten?",
+      "Was ist Supervised Learning?",
+      "Wie trainiert man ein Modell?"
+    ],
+    "responses": [
+      "Beim Machine Learning schreibt man die Regeln nicht selbst. Der Computer lernt sie aus Beispielen. Man gibt ihm Trainingsdaten (z.B. Sätze mit dem passenden Thema), und das Modell findet Muster, mit denen es neue Daten einordnen kann."
+    ],
+    "more": "Ich bin ein Beispiel für 'Supervised Learning': Jeder Trainingssatz hat ein Label (das Thema). Daneben gibt es 'Unsupervised Learning' (Muster ohne Labels finden, z.B. Kunden gruppieren) und 'Reinforcement Learning' (durch Belohnung lernen, z.B. Spiele).",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist Naive Bayes?",
+      "Was ist ein neuronales Netz?"
+    ]
+  },
+  {
+    "tag": "neuronales_netz",
+    "patterns": [
+      "Was ist ein neuronales Netz?",
+      "Wie funktioniert ein neuronales Netzwerk?",
+      "Was ist Deep Learning?",
+      "Was sind Neuronen in einer KI?",
+      "Erklär mir neuronale Netze",
+      "Was ist ein Perzeptron?",
+      "Wie lernt ein neuronales Netz?"
+    ],
+    "responses": [
+      "Ein neuronales Netz besteht aus vielen kleinen Recheneinheiten (Neuronen) in Schichten. Jedes Neuron rechnet seine Eingaben mal Gewichte zusammen und gibt das Ergebnis weiter. Beim Training werden die Gewichte so lange angepasst, bis die Ausgabe stimmt."
+    ],
+    "more": "Deep Learning heisst es, wenn das Netz viele Schichten hat. Damit funktionieren Bilderkennung, Spracherkennung und Sprachmodelle wie ChatGPT. Ich bin bewusst einfacher gebaut: Naive Bayes braucht viel weniger Daten und ist komplett nachvollziehbar.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Wie funktioniert ChatGPT?"
+    ]
+  },
+  {
+    "tag": "llm",
+    "patterns": [
+      "Wie funktioniert ChatGPT?",
+      "Was ist ein LLM?",
+      "Was ist ein Large Language Model?",
+      "Wie funktionieren grosse Sprachmodelle?",
+      "Was ist ein Transformer?",
+      "Was ist GPT?",
+      "Wie schreibt ChatGPT Texte?"
+    ],
+    "responses": [
+      "Ein grosses Sprachmodell (LLM) wie ChatGPT ist ein riesiges neuronales Netz, das mit Unmengen Text trainiert wurde. Es sagt immer das wahrscheinlichste nächste Wort voraus, Wort für Wort, und erzeugt so ganze Antworten."
+    ],
+    "more": "Die Architektur heisst 'Transformer'. Ihr Kern ist der 'Attention'-Mechanismus: Das Modell lernt, welche Wörter im Satz für welche anderen wichtig sind. Ich dagegen erzeuge keinen Text, sondern wähle eine passende Antwort aus.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Bist du ChatGPT?"
+    ]
+  },
+  {
+    "tag": "naive_bayes",
+    "patterns": [
+      "Was ist Naive Bayes?",
+      "Wie funktioniert Naive Bayes?",
+      "Warum heisst es naiv?",
+      "Was ist der Satz von Bayes?",
+      "Was ist das Bayes Theorem?",
+      "Erklär mir Naive Bayes",
+      "Was ist ein Klassifikator?"
+    ],
+    "responses": [
+      "Naive Bayes ist ein Klassifikator, der auf Wahrscheinlichkeiten basiert. Er zählt beim Training, wie oft jedes Wort in jedem Thema vorkommt. Für eine neue Nachricht multipliziert er die Wahrscheinlichkeiten ihrer Wörter pro Thema und nimmt das wahrscheinlichste."
+    ],
+    "more": "'Naiv' heisst er, weil er annimmt, dass die Wörter unabhängig voneinander sind. Das stimmt eigentlich nicht ('New' und 'York' gehören zusammen), funktioniert aber trotzdem erstaunlich gut. Die Grundlage ist der Satz von Bayes: P(Thema|Wörter) = P(Wörter|Thema) · P(Thema) / P(Wörter).",
+    "suggestions": [
+      "Erzähl mehr",
+      "Wie genau bist du?"
+    ]
+  },
+  {
+    "tag": "tippfehler",
+    "patterns": [
+      "Wie erkennst du Tippfehler?",
+      "Was ist die Levenshtein Distanz?",
+      "Wie korrigierst du Tippfehler?",
+      "Verstehst du Rechtschreibfehler?",
+      "Was passiert, wenn ich mich vertippe?",
+      "Was ist die Editierdistanz?"
+    ],
+    "responses": [
+      "Kenne ich ein Wort nicht, suche ich das ähnlichste bekannte Wort. Gemessen wird das mit der Levenshtein-Distanz: Wie viele Buchstaben muss man einfügen, löschen oder ersetzen, damit beide Wörter gleich sind? 'Cashflwo' → 'cashflow' braucht zum Beispiel 2 Änderungen."
+    ],
+    "suggestions": [
+      "Wie funktionierst du?",
+      "Kannst du dazulernen?"
+    ]
+  },
+  {
+    "tag": "lernen",
+    "patterns": [
+      "Kannst du dazulernen?",
+      "Kann man dir etwas beibringen?",
+      "Lernst du von mir?",
+      "Wie lernst du Neues?",
+      "Kann ich dir etwas beibringen?",
+      "Wirst du schlauer?",
+      "Wie bringe ich dir etwas bei?"
+    ],
+    "responses": [
+      "Ja! Wenn ich eine Frage nicht verstehe, erscheint unter meiner Antwort 'Antwort beibringen'. Dort kannst du mir die richtige Antwort sagen. Ich trainiere mein Modell dann sofort mit diesem neuen Beispiel nach und merke es mir dauerhaft."
+    ],
+    "more": "Technisch ist das einfach: Naive Bayes kann inkrementell lernen. Ein neuer Satz erhöht nur ein paar Zähler im Modell, ich muss nicht von vorne trainieren. Gespeichert wird das Gelernte in data/gelernt.json.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Wie funktionierst du?"
+    ]
+  },
+  {
+    "tag": "api",
+    "patterns": [
+      "Was ist eine API?",
+      "Wofür braucht man eine API?",
+      "Erklär mir APIs",
+      "Was bedeutet API?",
+      "Was ist eine Schnittstelle?",
+      "Wie funktioniert eine Schnittstelle?",
+      "Wie reden Programme miteinander?",
+      "API einfach erklärt",
+      "Wie benutzt man eine API?",
+      "Was macht eine API?"
+    ],
+    "responses": [
+      "Eine API (Application Programming Interface) ist eine Schnittstelle, über die Programme miteinander kommunizieren. Zum Beispiel holt Nathaniels VolleyTrack über die API-Sports-API Volleyball-Daten: Die App schickt eine Anfrage und bekommt die Daten als JSON zurück."
+    ],
+    "suggestions": [
+      "Was ist REST?",
+      "Was ist JSON?"
+    ]
+  },
+  {
+    "tag": "rest",
+    "patterns": [
+      "Was ist REST?",
+      "Was ist eine REST API?",
+      "Was bedeutet RESTful?",
+      "Welche HTTP Methoden gibt es?",
+      "Was ist der Unterschied zwischen GET und POST?",
+      "Was macht PUT und DELETE?",
+      "Erklär mir REST"
+    ],
+    "responses": [
+      "REST ist ein Stil, um Web-APIs zu bauen. Daten sind 'Ressourcen' mit einer URL (z.B. /api/v1/cards), und die HTTP-Methode sagt, was passieren soll: GET = lesen, POST = erstellen, PUT/PATCH = ändern, DELETE = löschen."
+    ],
+    "more": "Ein Beispiel aus Nathaniels VBC-Backend: GET /api/v1/lists/:id/cards liefert alle Spieler eines Teams, POST /api/v1/cards erstellt einen neuen Spieler. REST ist zustandslos: Jede Anfrage enthält alles Nötige, z.B. das Login-Token.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was bedeutet 404?",
+      "Was ist JWT?"
+    ]
+  },
+  {
+    "tag": "http_status",
+    "patterns": [
+      "Was bedeutet 404?",
+      "Was ist ein HTTP Statuscode?",
+      "Was heisst Fehler 500?",
+      "Was bedeutet 401?",
+      "Welche HTTP Statuscodes gibt es?",
+      "Was bedeutet 200 OK?",
+      "Was ist der Unterschied zwischen 401 und 403?"
+    ],
+    "responses": [
+      "HTTP-Statuscodes sagen, wie eine Anfrage ausgegangen ist: 2xx = Erfolg (200 OK, 201 Created), 4xx = Fehler des Clients (400 ungültige Daten, 401 nicht eingeloggt, 403 keine Berechtigung, 404 nicht gefunden), 5xx = Fehler des Servers (500 interner Fehler)."
+    ],
+    "suggestions": [
+      "Was ist REST?",
+      "Was ist JWT?"
+    ]
+  },
+  {
+    "tag": "jwt",
+    "patterns": [
+      "Was ist JWT?",
+      "Was ist ein JSON Web Token?",
+      "Wie funktioniert ein Login mit Token?",
+      "Wie funktioniert Authentifizierung?",
+      "Was ist ein Token?",
+      "Wie funktioniert JWT?",
+      "Was ist der Unterschied zwischen Authentifizierung und Autorisierung?"
+    ],
+    "responses": [
+      "Ein JWT (JSON Web Token) ist ein signierter Ausweis. Nach dem Login erstellt der Server ein Token mit der User-ID und signiert es mit einem geheimen Schlüssel. Der Client schickt es bei jeder Anfrage mit, und der Server prüft die Signatur. So weiss er, wer man ist, ohne die Session zu speichern."
+    ],
+    "more": "So funktioniert der Login in Nathaniels VBC-Projekt: Die Middleware 'protect' liest das Token aus dem Header 'Authorization: Bearer ...', prüft es mit jwt.verify und lässt nur gültige Anfragen durch. Sonst gibt es 401.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Wie speichert man Passwörter sicher?"
+    ]
+  },
+  {
+    "tag": "passwort_hashing",
+    "patterns": [
+      "Wie speichert man Passwörter sicher?",
+      "Was ist Hashing?",
+      "Was ist bcrypt?",
+      "Warum hasht man Passwörter?",
+      "Was ist ein Hash?",
+      "Soll man Passwörter verschlüsseln?",
+      "Was ist ein Salt?"
+    ],
+    "responses": [
+      "Passwörter speichert man nie im Klartext, sondern als Hash. Eine Hash-Funktion macht aus dem Passwort einen Wert, aus dem man das Original nicht zurückrechnen kann. Beim Login wird das eingegebene Passwort gehasht und mit dem gespeicherten Hash verglichen."
+    ],
+    "more": "bcrypt (wie in Nathaniels VBC-Backend) ist absichtlich langsam und fügt jedem Passwort einen zufälligen 'Salt' hinzu. So sind gleiche Passwörter trotzdem verschiedene Hashes, und Brute-Force-Angriffe dauern sehr lange.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist JWT?"
+    ]
+  },
+  {
+    "tag": "datenbank",
+    "patterns": [
+      "Was ist eine Datenbank?",
+      "Wofür braucht man Datenbanken?",
+      "Was ist SQL?",
+      "Was ist MySQL?",
+      "Wie funktioniert eine Datenbank?",
+      "Was ist eine Tabelle in einer Datenbank?",
+      "Was ist ein Primärschlüssel?"
+    ],
+    "responses": [
+      "Eine Datenbank speichert Daten dauerhaft und strukturiert, sodass man sie schnell suchen, ändern und verknüpfen kann. In relationalen Datenbanken wie MySQL liegen die Daten in Tabellen, abgefragt wird mit SQL, z.B. SELECT * FROM konten WHERE saldo > 0."
+    ],
+    "suggestions": [
+      "Was ist der Unterschied zwischen SQL und NoSQL?",
+      "Was ist MongoDB?"
+    ]
+  },
+  {
+    "tag": "sql_nosql",
+    "patterns": [
+      "Was ist der Unterschied zwischen SQL und NoSQL?",
+      "Was ist NoSQL?",
+      "Was ist MongoDB?",
+      "SQL oder MongoDB?",
+      "Was ist eine dokumentenbasierte Datenbank?",
+      "Relationale Datenbank oder NoSQL?",
+      "Was ist Mongoose?"
+    ],
+    "responses": [
+      "SQL-Datenbanken (MySQL, SQLite) speichern Daten in Tabellen mit festem Schema. NoSQL-Datenbanken wie MongoDB speichern flexible Dokumente im JSON-Format. SQL eignet sich für stark verknüpfte Daten, NoSQL für flexible oder schnell wachsende Daten."
+    ],
+    "more": "Nathaniel hat beides benutzt: MongoDB mit Mongoose im VBC-Projekt und bei Open/Closed, MySQL in der Weather App und SQLite in der CashFlow-App.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist eine Datenbank?"
+    ]
+  },
+  {
+    "tag": "git",
+    "patterns": [
+      "Was ist Git?",
+      "Wofür braucht man Git?",
+      "Was ist ein Commit?",
+      "Was ist ein Branch?",
+      "Was ist Versionskontrolle?",
+      "Wie funktioniert Git?",
+      "Was ist ein Merge?",
+      "Was ist ein Merge Konflikt?"
+    ],
+    "responses": [
+      "Git ist ein Versionskontrollsystem: Es speichert die Geschichte deines Codes. Ein Commit ist ein gespeicherter Zwischenstand, ein Branch ein paralleler Entwicklungszweig. Mit einem Merge führt man Branches wieder zusammen."
+    ],
+    "suggestions": [
+      "Was ist GitHub?",
+      "Was ist Clean Code?"
+    ]
+  },
+  {
+    "tag": "github",
+    "patterns": [
+      "Was ist GitHub?",
+      "Was ist der Unterschied zwischen Git und GitHub?",
+      "Was ist ein Pull Request?",
+      "Was ist ein Repository?",
+      "Wofür ist GitHub?",
+      "Was ist ein Fork?"
+    ],
+    "responses": [
+      "GitHub ist eine Plattform, auf der Git-Repositories online liegen. Git ist das Werkzeug, GitHub der Ort zum Teilen. Über Pull Requests schlägt man Änderungen vor, die das Team prüft, bevor sie übernommen werden."
+    ],
+    "suggestions": [
+      "Was ist Git?",
+      "Was ist Open Source?"
+    ]
+  },
+  {
+    "tag": "react_info",
+    "patterns": [
+      "Was ist React?",
+      "Wofür braucht man React?",
+      "Was sind React Komponenten?",
+      "Was ist ein Hook in React?",
+      "Was ist useState?",
+      "Was ist useEffect?",
+      "Was ist JSX?",
+      "Erklär mir React"
+    ],
+    "responses": [
+      "React ist eine JavaScript-Bibliothek von Meta für Benutzeroberflächen. Man baut die Seite aus wiederverwendbaren Komponenten. Ändert sich der Zustand (State), zeichnet React automatisch die betroffenen Teile neu."
+    ],
+    "more": "Wichtige Begriffe: JSX (HTML-ähnliche Syntax in JavaScript), useState (Zustand speichern), useEffect (z.B. Daten laden, wenn die Komponente erscheint), Props (Daten von der Eltern- an die Kind-Komponente). Nathaniels VolleyTrack ist in React gebaut.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist Angular?",
+      "VolleyTrack"
+    ]
+  },
+  {
+    "tag": "angular_info",
+    "patterns": [
+      "Was ist Angular?",
+      "Was sind Signals in Angular?",
+      "Was ist der Unterschied zwischen React und Angular?",
+      "Wofür braucht man Angular?",
+      "Was ist ein Angular Service?",
+      "Erklär mir Angular",
+      "Was ist Dependency Injection?"
+    ],
+    "responses": [
+      "Angular ist ein komplettes Frontend-Framework von Google, mit TypeScript. Es bringt alles mit: Komponenten, Routing, HTTP-Client und Formulare. Im Gegensatz zu React (einer Bibliothek) gibt Angular eine feste Struktur vor."
+    ],
+    "more": "Neu in Angular sind Signals: Werte, die Angular automatisch beobachtet. Ändert sich ein Signal, aktualisiert sich genau die betroffene Anzeige. Nathaniels Weather App nutzt Signals und läuft 'zoneless'.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist TypeScript?",
+      "Weather App"
+    ]
+  },
+  {
+    "tag": "flutter_info",
+    "patterns": [
+      "Was ist Flutter?",
+      "Was ist Dart?",
+      "Wofür braucht man Flutter?",
+      "Was ist ein Widget?",
+      "Kann Flutter Android und iOS?",
+      "Erklär mir Flutter",
+      "Was ist ein StatefulWidget?"
+    ],
+    "responses": [
+      "Flutter ist ein Framework von Google, mit dem man aus einem einzigen Code Apps für Android, iOS, Web und Desktop baut. Programmiert wird in Dart, und alles auf dem Bildschirm ist ein Widget."
+    ],
+    "more": "Ein StatelessWidget zeigt nur etwas an, ein StatefulWidget hat einen Zustand. Ändert man ihn mit setState, wird das Widget neu gezeichnet. Nathaniels CashFlow-App ist in Flutter gebaut und läuft auf Android und Windows.",
+    "suggestions": [
+      "Erzähl mehr",
+      "CashFlow"
+    ]
+  },
+  {
+    "tag": "nodejs_info",
+    "patterns": [
+      "Was ist Node.js?",
+      "Was ist Express?",
+      "Wofür braucht man Node?",
+      "Kann man JavaScript im Backend benutzen?",
+      "Was ist npm?",
+      "Erklär mir Node.js",
+      "Was ist Middleware?"
+    ],
+    "responses": [
+      "Node.js führt JavaScript ausserhalb des Browsers aus, z.B. auf einem Server. Mit Express baut man darauf einfach Web-Server und REST-APIs. npm ist der Paketmanager, über den man Bibliotheken installiert."
+    ],
+    "more": "Middleware sind Funktionen, die jede Anfrage durchläuft, bevor sie beim Ziel ankommt, z.B. JSON auslesen, loggen oder das Login-Token prüfen. Auch ich laufe auf Node.js mit Express!",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist REST?"
+    ]
+  },
+  {
+    "tag": "javascript",
+    "patterns": [
+      "Was ist JavaScript?",
+      "Wofür braucht man JavaScript?",
+      "Was ist der Unterschied zwischen Java und JavaScript?",
+      "Was ist async await?",
+      "Was ist ein Promise?",
+      "Erklär mir JavaScript",
+      "Was ist das DOM?"
+    ],
+    "responses": [
+      "JavaScript ist die Programmiersprache des Webs. Sie macht Webseiten interaktiv und läuft im Browser und, dank Node.js, auch auf Servern. Mit Java hat sie trotz des Namens nichts zu tun."
+    ],
+    "more": "Ein Promise steht für ein Ergebnis, das erst später kommt, z.B. eine Server-Antwort. Mit async/await schreibt man solchen Code so, als würde er der Reihe nach laufen: const data = await fetch(url).",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist TypeScript?"
+    ]
+  },
+  {
+    "tag": "typescript",
+    "patterns": [
+      "Was ist TypeScript?",
+      "Was ist der Unterschied zwischen TypeScript und JavaScript?",
+      "Warum TypeScript?",
+      "Was sind Typen in TypeScript?",
+      "Erklär mir TypeScript",
+      "Was ist ein Interface in TypeScript?"
+    ],
+    "responses": [
+      "TypeScript ist JavaScript mit Typen. Man schreibt z.B. let alter: number, und der Compiler warnt schon beim Programmieren, wenn man aus Versehen einen Text zuweist. Am Ende wird alles zu normalem JavaScript übersetzt."
+    ],
+    "suggestions": [
+      "Was ist Angular?",
+      "Was ist JavaScript?"
+    ]
+  },
+  {
+    "tag": "python",
+    "patterns": [
+      "Was ist Python?",
+      "Wofür braucht man Python?",
+      "Ist Python gut für KI?",
+      "Python oder JavaScript?",
+      "Erklär mir Python",
+      "Warum ist Python so beliebt?"
+    ],
+    "responses": [
+      "Python ist eine sehr beliebte Programmiersprache mit einfacher, gut lesbarer Syntax. Sie ist der Standard für Data Science und KI (mit Bibliotheken wie scikit-learn oder PyTorch), wird aber auch für Automatisierung und Web-Backends genutzt."
+    ],
+    "more": "Meine KI ist bewusst in JavaScript geschrieben, damit Backend und Frontend dieselbe Sprache nutzen. Einen Naive-Bayes-Klassifikator gibt es in Python fertig in scikit-learn. Selbst geschrieben versteht man aber besser, wie er funktioniert.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist Machine Learning?"
+    ]
+  },
+  {
+    "tag": "html_css",
+    "patterns": [
+      "Was ist HTML?",
+      "Was ist CSS?",
+      "Wofür braucht man HTML und CSS?",
+      "Was ist Responsive Design?",
+      "Was ist Flexbox?",
+      "Was ist CSS Grid?",
+      "Wie baut man eine Webseite?",
+      "Wofür ist CSS da?",
+      "Was macht HTML?",
+      "Was kann man mit CSS machen?"
+    ],
+    "responses": [
+      "HTML beschreibt die Struktur einer Webseite (Überschriften, Texte, Buttons), CSS das Aussehen (Farben, Abstände, Layout). Mit Flexbox und Grid ordnet man Elemente an, und Responsive Design sorgt dafür, dass die Seite auf Handy und PC gut aussieht."
+    ],
+    "suggestions": [
+      "Was ist JavaScript?",
+      "Was ist Frontend?"
+    ]
+  },
+  {
+    "tag": "frontend_backend",
+    "patterns": [
+      "Was ist der Unterschied zwischen Frontend und Backend?",
+      "Was ist Frontend?",
+      "Was ist Backend?",
+      "Was ist Full Stack?",
+      "Was macht ein Fullstack Entwickler?",
+      "Was ist ein Server?",
+      "Was ist ein Client?",
+      "Was macht das Backend?",
+      "Was ist ein Backend Entwickler?",
+      "Erklär mir das Backend",
+      "Was macht das Frontend?"
+    ],
+    "responses": [
+      "Das Frontend ist alles, was der Benutzer sieht und anklickt (HTML, CSS, JavaScript im Browser). Das Backend läuft auf dem Server: Es speichert Daten, prüft Logins und stellt APIs bereit. Full-Stack-Entwickler arbeiten an beidem, so wie Nathaniel."
+    ],
+    "suggestions": [
+      "Was ist eine API?",
+      "Zeig mir seine Projekte"
+    ]
+  },
+  {
+    "tag": "php",
+    "patterns": [
+      "Was ist PHP?",
+      "Wofür braucht man PHP?",
+      "Was ist XAMPP?",
+      "Ist PHP noch aktuell?",
+      "Erklär mir PHP",
+      "Was ist Apache?"
+    ],
+    "responses": [
+      "PHP ist eine Programmiersprache für Webserver und läuft auf einem grossen Teil aller Webseiten, z.B. WordPress. XAMPP ist ein Paket, das Apache (Webserver), MySQL und PHP lokal auf dem PC installiert. So hat Nathaniel das Backend seiner Weather App betrieben."
+    ],
+    "suggestions": [
+      "Weather App",
+      "Was ist eine Datenbank?"
+    ]
+  },
+  {
+    "tag": "docker",
+    "patterns": [
+      "Was ist Docker?",
+      "Was ist ein Container?",
+      "Wofür braucht man Docker?",
+      "Was ist der Unterschied zwischen Docker und einer virtuellen Maschine?",
+      "Erklär mir Docker",
+      "Was ist Kubernetes?"
+    ],
+    "responses": [
+      "Docker verpackt eine Anwendung mit allem, was sie braucht, in einen Container. Der läuft auf jedem Rechner gleich, das 'Bei mir funktioniert es aber'-Problem fällt weg. Container sind leichter als virtuelle Maschinen, weil sie sich das Betriebssystem teilen."
+    ],
+    "suggestions": [
+      "Was ist die Cloud?"
+    ]
+  },
+  {
+    "tag": "cloud",
+    "patterns": [
+      "Was ist die Cloud?",
+      "Was ist Cloud Computing?",
+      "Was ist AWS?",
+      "Was ist Azure?",
+      "Was ist Hosting?",
+      "Wie bringt man eine Webseite online?"
+    ],
+    "responses": [
+      "Cloud Computing heisst: Man mietet Rechenleistung, Speicher oder Datenbanken übers Internet, statt eigene Server zu betreiben. Die grossen Anbieter sind AWS (Amazon), Azure (Microsoft) und Google Cloud. Für kleine Webseiten reichen oft Dienste wie Vercel oder Netlify."
+    ],
+    "suggestions": [
+      "Was ist Docker?"
+    ]
+  },
+  {
+    "tag": "algorithmus",
+    "patterns": [
+      "Was ist ein Algorithmus?",
+      "Erklär mir Algorithmen",
+      "Was ist Big O Notation?",
+      "Was ist ein Sortieralgorithmus?",
+      "Was ist Rekursion?",
+      "Was ist Laufzeit bei Algorithmen?",
+      "Wie funktioniert ein Algorithmus?",
+      "Beispiel für einen Algorithmus",
+      "Algorithmus einfach erklärt"
+    ],
+    "responses": [
+      "Ein Algorithmus ist eine genaue Schritt-für-Schritt-Anleitung, um ein Problem zu lösen, wie ein Kochrezept für den Computer. Die Big-O-Notation beschreibt, wie die Laufzeit wächst, wenn die Daten mehr werden: O(n) linear, O(n²) quadratisch."
+    ],
+    "more": "Ein Beispiel aus mir selbst: Die Levenshtein-Distanz nutzt 'dynamische Programmierung'. Man füllt eine Tabelle mit Teilergebnissen und baut daraus das Gesamtergebnis, Laufzeit O(n·m) für zwei Wörter der Länge n und m.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist objektorientierte Programmierung?"
+    ]
+  },
+  {
+    "tag": "oop",
+    "patterns": [
+      "Was ist objektorientierte Programmierung?",
+      "Was ist OOP?",
+      "Was ist eine Klasse?",
+      "Was ist ein Objekt?",
+      "Was ist Vererbung?",
+      "Was ist Kapselung?",
+      "Was ist Polymorphie?"
+    ],
+    "responses": [
+      "Bei der objektorientierten Programmierung fasst man Daten und die passenden Funktionen in Klassen zusammen. Eine Klasse ist der Bauplan, ein Objekt ein konkretes Exemplar. Wichtige Prinzipien sind Kapselung, Vererbung und Polymorphie."
+    ],
+    "more": "Beispiel aus meinem Code: Die Klasse NaiveBayes hat Daten (wordCounts, vocabulary) und Methoden (train, predict). Mit new NaiveBayes() erstellt man ein Objekt davon.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist MVC?"
+    ]
+  },
+  {
+    "tag": "mvc",
+    "patterns": [
+      "Was ist MVC?",
+      "Was bedeutet Model View Controller?",
+      "Was ist ein Architekturmuster?",
+      "Was ist das MVC Pattern?",
+      "Wie strukturiert man Code?",
+      "Was ist Separation of Concerns?"
+    ],
+    "responses": [
+      "MVC (Model-View-Controller) trennt eine Anwendung in drei Teile: Das Model verwaltet die Daten, die View zeigt sie an und der Controller verbindet beide und reagiert auf Eingaben. So bleibt der Code übersichtlich und leichter änderbar."
+    ],
+    "more": "Nathaniels VBC-Frontend ist genau so gebaut: model.js spricht mit der API, die Views erzeugen das HTML, und controller.js entscheidet anhand der URL, was angezeigt wird.",
+    "suggestions": [
+      "Erzähl mehr",
+      "VBC Walenstadt"
+    ]
+  },
+  {
+    "tag": "testing",
+    "patterns": [
+      "Was sind Unit Tests?",
+      "Warum schreibt man Tests?",
+      "Was ist Software Testing?",
+      "Was ist ein Integrationstest?",
+      "Was ist Vitest?",
+      "Was ist Test Driven Development?",
+      "Wie testet man Code?"
+    ],
+    "responses": [
+      "Tests sind Code, der prüft, ob anderer Code richtig funktioniert. Unit Tests testen einzelne Funktionen, Integrationstests das Zusammenspiel mehrerer Teile. Läuft nach einer Änderung etwas kaputt, merkt man es sofort."
+    ],
+    "more": "Für mich gibt es automatische Tests mit dem Node.js-Test-Runner (npm test), z.B. ob der Rechner 12 mal 7 = 84 rechnet und ob ich bei Unsinn lieber nachfrage. Nathaniel nutzt Tests auch in VolleyTrack (Vitest), der Weather App und CashFlow.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Was ist Debugging?"
+    ]
+  },
+  {
+    "tag": "debugging",
+    "patterns": [
+      "Was ist Debugging?",
+      "Wie findet man Fehler im Code?",
+      "Was ist ein Bug?",
+      "Wie debuggt man?",
+      "Tipps zum Debuggen",
+      "Mein Code funktioniert nicht"
+    ],
+    "responses": [
+      "Debugging heisst Fehler finden und beheben. Bewährte Schritte: Fehlermeldung genau lesen, den Fehler zuverlässig reproduzieren, mit console.log oder dem Debugger Zwischenwerte prüfen, das Problem eingrenzen, und erst dann ändern."
+    ],
+    "suggestions": [
+      "Was sind Unit Tests?",
+      "Was ist Clean Code?"
+    ]
+  },
+  {
+    "tag": "clean_code",
+    "patterns": [
+      "Was ist Clean Code?",
+      "Wie schreibt man guten Code?",
+      "Was ist guter Code?",
+      "Was ist Refactoring?",
+      "Wie macht man Code verständlich?",
+      "Was bedeutet DRY?",
+      "Wie schreibt man sauberen Code?",
+      "Was ist sauberer Code?"
+    ],
+    "responses": [
+      "Clean Code ist Code, den andere schnell verstehen: sprechende Namen, kurze Funktionen mit einer Aufgabe, keine Wiederholungen (DRY: Don't Repeat Yourself) und Kommentare, die das 'Warum' erklären. Refactoring heisst, Code zu verbessern, ohne sein Verhalten zu ändern."
+    ],
+    "suggestions": [
+      "Was sind Unit Tests?",
+      "Was ist MVC?"
+    ]
+  },
+  {
+    "tag": "agile",
+    "patterns": [
+      "Was ist Scrum?",
+      "Was ist agile Softwareentwicklung?",
+      "Was ist ein Sprint?",
+      "Was ist Kanban?",
+      "Was ist ein Daily Standup?",
+      "Was ist ein Product Owner?",
+      "Wie läuft Scrum ab?",
+      "Scrum einfach erklärt",
+      "Was macht ein Scrum Master?"
+    ],
+    "responses": [
+      "Agile Entwicklung heisst: in kurzen Etappen arbeiten, oft Feedback holen und flexibel auf Änderungen reagieren. Bei Scrum dauert ein Sprint meist 1 bis 4 Wochen. Es gibt tägliche kurze Meetings (Daily Standup) und einen Product Owner, der die Prioritäten setzt."
+    ],
+    "suggestions": [
+      "Was ist Git?"
+    ]
+  },
+  {
+    "tag": "sicherheit",
+    "patterns": [
+      "Was ist Cybersecurity?",
+      "Was ist SQL Injection?",
+      "Was ist XSS?",
+      "Wie schützt man eine Webseite?",
+      "Was ist Phishing?",
+      "Was ist HTTPS?",
+      "Wie hackt man eine Webseite?"
+    ],
+    "responses": [
+      "Wichtige Grundregeln für sichere Webseiten: Benutzereingaben nie direkt in SQL einsetzen (gegen SQL Injection hilft man mit Prepared Statements), Eingaben nie als HTML einfügen (gegen XSS), Passwörter hashen und alles über HTTPS verschlüsseln."
+    ],
+    "more": "Auch in mir steckt das: Im Frontend setze ich Nachrichten mit textContent statt innerHTML ein. So kann niemand über den Chat HTML oder Skripte einschleusen.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Wie speichert man Passwörter sicher?"
+    ]
+  },
+  {
+    "tag": "cors",
+    "patterns": [
+      "Was ist CORS?",
+      "Was ist ein CORS Fehler?",
+      "Was bedeutet Cross Origin?",
+      "Warum blockiert der Browser meine Anfrage?",
+      "Was ist die Same Origin Policy?"
+    ],
+    "responses": [
+      "CORS (Cross-Origin Resource Sharing) ist eine Sicherheitsregel des Browsers: Eine Seite auf localhost:4200 darf nicht einfach Daten von localhost:80 lesen. Der Server muss das mit einem Header wie Access-Control-Allow-Origin ausdrücklich erlauben."
+    ],
+    "suggestions": [
+      "Was ist eine API?"
+    ]
+  },
+  {
+    "tag": "json",
+    "patterns": [
+      "Was ist JSON?",
+      "Wofür braucht man JSON?",
+      "Wie sieht JSON aus?",
+      "Was ist XML?",
+      "Was ist der Unterschied zwischen JSON und XML?"
+    ],
+    "responses": [
+      "JSON ist ein einfaches Textformat für Daten, z.B. { \"name\": \"Nathaniel\", \"skills\": [\"React\", \"Flutter\"] }. Fast alle APIs nutzen es. Auch mein ganzes Wissen ist in JSON-Dateien gespeichert."
+    ],
+    "suggestions": [
+      "Was ist eine API?"
+    ]
+  },
+  {
+    "tag": "open_source",
+    "patterns": [
+      "Was ist Open Source?",
+      "Was bedeutet Open Source?",
+      "Was ist eine Softwarelizenz?",
+      "Ist Open Source kostenlos?",
+      "Was ist die MIT Lizenz?"
+    ],
+    "responses": [
+      "Open-Source-Software hat öffentlichen Quellcode: Jeder darf ihn ansehen, verwenden und je nach Lizenz verändern. Beispiele sind Linux, React, Node.js und VS Code. Die Lizenz (z.B. MIT oder GPL) regelt, was man damit tun darf."
+    ],
+    "suggestions": [
+      "Was ist GitHub?"
+    ]
+  }
+]

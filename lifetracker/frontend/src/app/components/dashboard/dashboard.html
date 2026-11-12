@@ -1,0 +1,180 @@
+<div class="dashboard">
+  <div class="page-header">
+    <h2>Dashboard</h2>
+    <p class="subtitle">Dein Leben auf einen Blick</p>
+  </div>
+
+  <div class="stats-row">
+    <a class="glass-card stat-card" routerLink="/worldmap">
+      <span class="stat-icon">🌍</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ travel.getCountryCount() }}</span>
+        <span class="stat-label">Länder besucht</span>
+      </div>
+    </a>
+    <a class="glass-card stat-card" routerLink="/fitness">
+      <span class="stat-icon">💪</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ fitness.getWorkoutsThisMonth() }}</span>
+        <span class="stat-label">Workouts diesen Monat</span>
+      </div>
+    </a>
+    <a class="glass-card stat-card" routerLink="/flashcards">
+      <span class="stat-icon">🧠</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ flashcards.getTotalCards() }}</span>
+        <span class="stat-label">Lernkarten</span>
+      </div>
+    </a>
+    <a class="glass-card stat-card" routerLink="/skilltree">
+      <span class="stat-icon">⚔️</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ skills.getTotalCompleted() }}</span>
+        <span class="stat-label">Skills gelernt</span>
+      </div>
+    </a>
+    <a class="glass-card stat-card" routerLink="/finance">
+      <span class="stat-icon">💸</span>
+      <div class="stat-info">
+        <span class="stat-value" [class.positive]="finance.getBalance() >= 0" [class.negative]="finance.getBalance() < 0">{{ finance.getBalance().toFixed(0) }} CHF</span>
+        <span class="stat-label">Bilanz diesen Monat</span>
+      </div>
+    </a>
+    <a class="glass-card stat-card" routerLink="/journal">
+      <span class="stat-icon">🔥</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ journal.streak }}</span>
+        <span class="stat-label">Tagebuch Streak</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="grid-row">
+    <!-- Left: Recent Activity -->
+    <div class="left-col">
+      <div class="glass-card">
+        <h3>Letzte Workouts</h3>
+        @if (recentWorkouts.length === 0) {
+          <p class="empty-text">Noch keine Workouts eingetragen.</p>
+        } @else {
+          <ul class="activity-list">
+            @for (w of recentWorkouts; track w.id) {
+              <li>
+                <span class="activity-icon">💪</span>
+                <div class="activity-info">
+                  <span class="activity-title">{{ w.name }}</span>
+                  <span class="activity-time">{{ formatWorkoutDate(w.workout_date) }} — {{ w.duration_minutes }} Min</span>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="glass-card">
+        <h3>Reise-Fortschritt</h3>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span>{{ travel.getCountryCount() }} Länder</span>
+            <span class="progress-pct">{{ travel.getWorldPercentage() }}% der Welt</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="(travel.getCountryCount() / 195) * 100"></div>
+          </div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span>{{ travel.getCityCount() }} Städte</span>
+          </div>
+        </div>
+        @if (travel.getCountries().length > 0) {
+          <div class="country-flags">
+            @for (c of travel.getCountries(); track c.name) {
+              <span class="flag" [title]="c.name">{{ c.flag }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="right-col">
+      <div class="glass-card">
+        <h3>Heute & Morgen 📅</h3>
+        @if (todayEvents.length === 0 && tomorrowEvents.length === 0) {
+          <p class="empty-text">Keine anstehenden Termine.</p>
+        }
+        @if (todayEvents.length > 0) {
+          <span class="day-label">Heute</span>
+          @for (e of todayEvents; track e.id) {
+            <div class="event-item">
+              <div class="event-dot" [style.background]="e.color"></div>
+              <div class="event-info">
+                <span class="event-title">{{ e.title }}</span>
+                @if (e.event_time) { <span class="event-time">{{ e.event_time }} Uhr</span> }
+              </div>
+            </div>
+          }
+        }
+        @if (tomorrowEvents.length > 0) {
+          <span class="day-label" style="margin-top: 12px">Morgen</span>
+          @for (e of tomorrowEvents; track e.id) {
+            <div class="event-item">
+              <div class="event-dot" [style.background]="e.color"></div>
+              <div class="event-info">
+                <span class="event-title">{{ e.title }}</span>
+                @if (e.event_time) { <span class="event-time">{{ e.event_time }} Uhr</span> }
+              </div>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="glass-card">
+        <h3>Fortschritt</h3>
+        <div class="module-list">
+          <a class="module-item" routerLink="/skilltree">
+            <span class="module-icon">⚔️</span>
+            <div class="module-info">
+              <span class="module-name">Skills</span>
+              <div class="module-bar"><div class="module-fill" [style.width.%]="skills.getTotalSkills() > 0 ? (skills.getTotalCompleted() / skills.getTotalSkills() * 100) : 0"></div></div>
+            </div>
+            <span class="module-pct">{{ skills.getTotalSkills() > 0 ? ((skills.getTotalCompleted() / skills.getTotalSkills()) * 100).toFixed(0) : 0 }}%</span>
+          </a>
+          <a class="module-item" routerLink="/flashcards">
+            <span class="module-icon">🧠</span>
+            <div class="module-info">
+              <span class="module-name">Lernkarten</span>
+              <div class="module-bar"><div class="module-fill purple" [style.width.%]="flashcards.getSuccessRate()"></div></div>
+            </div>
+            <span class="module-pct">{{ flashcards.getSuccessRate() }}%</span>
+          </a>
+          <a class="module-item" routerLink="/worldmap">
+            <span class="module-icon">🌍</span>
+            <div class="module-info">
+              <span class="module-name">Weltkarte</span>
+              <div class="module-bar"><div class="module-fill blue" [style.width.%]="(travel.getCountryCount() / 195) * 100"></div></div>
+            </div>
+            <span class="module-pct">{{ travel.getWorldPercentage() }}%</span>
+          </a>
+        </div>
+      </div>
+
+      @if (finance.savings.length > 0) {
+        <div class="glass-card">
+          <h3>Sparziele 💰</h3>
+          @for (goal of finance.savings; track goal.id) {
+            <div class="saving-row">
+              <span class="saving-icon">{{ goal.icon }}</span>
+              <div class="saving-info">
+                <span class="saving-name">{{ goal.name }}</span>
+                <div class="saving-bar"><div class="saving-fill" [style.width.%]="goal.target_amount > 0 ? (goal.current_amount / goal.target_amount * 100) : 0"></div></div>
+              </div>
+              <span class="saving-pct">{{ goal.target_amount > 0 ? ((goal.current_amount / goal.target_amount) * 100).toFixed(0) : 0 }}%</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

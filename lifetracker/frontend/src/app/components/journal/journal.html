@@ -1,0 +1,86 @@
+<div class="journal">
+  <div class="page-header">
+    <div>
+      <h2>Tagebuch 📝</h2>
+      <p class="subtitle">Halte deine Gedanken fest</p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="glass-card stat-card">
+      <span class="stat-icon">🔥</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ svc.streak }}</span>
+        <span class="stat-label">Tage Streak</span>
+      </div>
+    </div>
+    <div class="glass-card stat-card">
+      <span class="stat-icon">📖</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ svc.entries.length }}</span>
+        <span class="stat-label">Einträge gesamt</span>
+      </div>
+    </div>
+    <div class="glass-card stat-card">
+      <span class="stat-icon">✍️</span>
+      <div class="stat-info">
+        <span class="stat-value">{{ wordCount }}</span>
+        <span class="stat-label">Wörter heute</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-row">
+    <!-- Editor -->
+    <div class="glass-card editor-card">
+      <div class="editor-header">
+        <input type="date" [(ngModel)]="selectedDate" (ngModelChange)="onDateChange()" class="date-input" />
+        <span class="date-label">{{ formatDate(selectedDate) }}</span>
+      </div>
+
+      <div class="mood-row">
+        <span class="mood-label">Stimmung:</span>
+        @for (m of moods; track m.emoji) {
+          <span class="mood-option" [class.selected]="mood === m.emoji" (click)="selectMood(m.emoji)" [title]="m.label">{{ m.emoji }}</span>
+        }
+      </div>
+
+      <textarea
+        [(ngModel)]="content"
+        class="journal-textarea"
+        placeholder="Was beschäftigt dich heute? Was ist passiert? Wie fühlst du dich?"
+        rows="12"
+      ></textarea>
+
+      <div class="editor-footer">
+        <span class="word-count">{{ wordCount }} Wörter</span>
+        <button class="btn btn-primary" (click)="save()" [disabled]="!content.trim() || saving">
+          {{ saving ? 'Speichern...' : '✓ Eintrag speichern' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Past Entries -->
+    <div class="glass-card">
+      <h3>Vergangene Einträge</h3>
+      @if (svc.entries.length === 0) {
+        <p class="empty-text">Noch keine Einträge. Schreib deinen ersten!</p>
+      } @else {
+        <div class="entry-list">
+          @for (entry of svc.entries; track entry.id) {
+            <div class="entry-item" (click)="selectedDate = entry.entry_date; onDateChange()">
+              <div class="entry-header">
+                <span class="entry-date">{{ formatDate(entry.entry_date) }}</span>
+                @if (entry.mood) {
+                  <span class="entry-mood">{{ entry.mood }}</span>
+                }
+                <button class="btn-icon small" (click)="deleteEntry(entry.id); $event.stopPropagation()">✕</button>
+              </div>
+              <p class="entry-preview">{{ entry.content.length > 120 ? entry.content.slice(0, 120) + '...' : entry.content }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

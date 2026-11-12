@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VBC Walenstadt</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="src/controller.js"></script>
+</head>
+
+<body>
+    <header></header>
+    <div id="app"></div>
+
+    <!-- Overlay zum Erstellen und Bearbeiten eines Spielers -->
+    <div id="player-overlay" class="overlay hidden">
+        <div class="overlay-box">
+            <h2 id="overlay-title"></h2>
+            <input id="edit-name" placeholder="Name des Spielers" />
+            <textarea id="edit-desc" rows="3" placeholder="Position, z.B. Zuspieler"></textarea>
+            <div>
+                <button id="save-button">Speichern</button>
+                <button id="delete-button">Löschen</button>
+                <button id="cancel-button">Abbrechen</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

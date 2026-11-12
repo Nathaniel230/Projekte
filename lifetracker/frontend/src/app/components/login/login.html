@@ -1,0 +1,38 @@
+<div class="login-page">
+  <div class="login-card glass-card">
+    <div class="login-header">
+      <span class="logo-icon">⚡</span>
+      <h1>LifeTracker</h1>
+      <p>{{ mode === 'login' ? 'Willkommen zurück!' : 'Erstelle dein Konto' }}</p>
+    </div>
+
+    @if (error) {
+      <div class="error-msg">{{ error }}</div>
+    }
+
+    <form (ngSubmit)="submit()">
+      @if (mode === 'register') {
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" [(ngModel)]="username" name="username" placeholder="Dein Username" required />
+        </div>
+      }
+      <div class="form-group">
+        <label>E-Mail</label>
+        <input type="email" [(ngModel)]="email" name="email" placeholder="deine@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Passwort</label>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required />
+      </div>
+      <button class="btn btn-primary" type="submit" [disabled]="loading">
+        {{ loading ? '...' : (mode === 'login' ? 'Einloggen' : 'Registrieren') }}
+      </button>
+    </form>
+
+    <p class="toggle-text">
+      {{ mode === 'login' ? 'Noch kein Konto?' : 'Schon ein Konto?' }}
+      <a (click)="toggleMode()">{{ mode === 'login' ? 'Registrieren' : 'Einloggen' }}</a>
+    </p>
+  </div>
+</div>

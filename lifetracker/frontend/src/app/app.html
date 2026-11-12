@@ -1,0 +1,31 @@
+@if (auth.isLoggedIn) {
+  <nav class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <h1>{{ title }}</h1>
+    </div>
+    <ul class="nav-links">
+      @for (item of navItems; track item.path) {
+        <li>
+          <a [routerLink]="item.path" routerLinkActive="active">
+            <span class="nav-icon">{{ item.icon }}</span>
+            <span class="nav-label">{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="avatar">{{ auth.currentUser?.username?.charAt(0)?.toUpperCase() }}</div>
+        <div class="user-details">
+          <span class="username">{{ auth.currentUser?.username }}</span>
+          <span class="level">Level {{ auth.currentUser?.level }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+}
+<main [class.content]="auth.isLoggedIn">
+  <router-outlet />
+</main>

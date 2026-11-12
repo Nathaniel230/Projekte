@@ -1,0 +1,172 @@
+[
+  {
+    "tag": "volleyball_regeln",
+    "patterns": [
+      "Wie funktioniert Volleyball?",
+      "Was sind die Volleyball Regeln?",
+      "Wie viele Spieler hat ein Volleyball Team?",
+      "Wie viele Sätze hat ein Volleyballspiel?",
+      "Wie zählt man Punkte im Volleyball?",
+      "Wie gewinnt man ein Volleyballspiel?",
+      "Erklär mir Volleyball"
+    ],
+    "responses": [
+      "Im Hallenvolleyball spielen zwei Teams mit je 6 Spielern. Jedes Team darf den Ball höchstens dreimal berühren, bevor er über das Netz muss. Ein Satz geht bis 25 Punkte (mit 2 Punkten Vorsprung), gewonnen hat, wer zuerst 3 Sätze holt. Ein fünfter Satz geht nur bis 15."
+    ],
+    "suggestions": [
+      "Welche Positionen gibt es im Volleyball?",
+      "Was ist Beachvolleyball?"
+    ]
+  },
+  {
+    "tag": "volleyball_positionen",
+    "patterns": [
+      "Welche Positionen gibt es im Volleyball?",
+      "Was macht ein Libero?",
+      "Was ist ein Zuspieler?",
+      "Was macht ein Mittelblocker?",
+      "Was ist ein Diagonalspieler?",
+      "Was macht ein Aussenangreifer?",
+      "Was ist die Aufgabe eines Zuspielers?",
+      "Welche Aufgabe hat ein Mittelblocker?"
+    ],
+    "responses": [
+      "Die Positionen im Volleyball: Der Zuspieler verteilt die Bälle, Aussenangreifer und Diagonalspieler greifen an, der Mittelblocker blockt am Netz und greift schnell an, und der Libero (im andersfarbigen Trikot) ist der Abwehrspezialist und darf nicht angreifen."
+    ],
+    "suggestions": [
+      "Was sind die Volleyball Regeln?",
+      "VBC Walenstadt"
+    ]
+  },
+  {
+    "tag": "beachvolleyball",
+    "patterns": [
+      "Was ist Beachvolleyball?",
+      "Was ist der Unterschied zwischen Beachvolleyball und Hallenvolleyball?",
+      "Wie viele Spieler hat ein Beachvolleyball Team?",
+      "Wie funktioniert Beachvolleyball?",
+      "Beachvolleyball Regeln"
+    ],
+    "responses": [
+      "Beachvolleyball wird auf Sand mit 2 statt 6 Spielern pro Team gespielt, das Feld ist kleiner (16 × 8 m). Gespielt wird auf 2 Gewinnsätze bis 21 Punkte, ein dritter Satz geht bis 15."
+    ],
+    "suggestions": [
+      "Was sind die Volleyball Regeln?"
+    ]
+  },
+  {
+    "tag": "schweiz",
+    "patterns": [
+      "Was ist die Hauptstadt der Schweiz?",
+      "Welche Sprachen spricht man in der Schweiz?",
+      "Erzähl mir etwas über die Schweiz",
+      "Wie viele Kantone hat die Schweiz?",
+      "Wie viele Einwohner hat die Schweiz?",
+      "Fakten über die Schweiz"
+    ],
+    "responses": [
+      "Die Schweiz hat 26 Kantone und rund 9 Millionen Einwohner. Bundesstadt ist Bern. Es gibt vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch."
+    ],
+    "suggestions": [
+      "Erzähl einen Witz",
+      "Was kannst du?"
+    ]
+  },
+  {
+    "tag": "programmieren_lernen",
+    "patterns": [
+      "Wie lerne ich programmieren?",
+      "Tipps zum Programmieren lernen",
+      "Wie fange ich mit Programmieren an?",
+      "Welche Programmiersprache soll ich zuerst lernen?",
+      "Wie werde ich Informatiker?",
+      "Wie wird man ein guter Programmierer?"
+    ],
+    "responses": [
+      "Am besten lernt man Programmieren mit eigenen kleinen Projekten statt nur mit Tutorials: eine Webseite, ein kleines Spiel, eine To-Do-App. Für den Einstieg eignen sich JavaScript (sofort im Browser sichtbar) oder Python (einfache Syntax). Wichtig: jeden Tag ein bisschen und Fehlermeldungen genau lesen."
+    ],
+    "suggestions": [
+      "Was ist JavaScript?",
+      "Was ist Python?"
+    ]
+  },
+  {
+    "tag": "interview_tipps",
+    "patterns": [
+      "Tipps für ein Vorstellungsgespräch",
+      "Wie bereite ich mich auf ein Interview vor?",
+      "Was fragt man im Bewerbungsgespräch?",
+      "Ich bin nervös vor dem Interview",
+      "Wie überzeuge ich im Vorstellungsgespräch?",
+      "Was soll ich im Bewerbungsgespräch sagen?"
+    ],
+    "responses": [
+      "Ein paar Tipps: Informiere dich über die Firma, bereite Beispiele aus deinen Projekten vor (Was war schwierig? Wie hast du es gelöst?), stell selbst Fragen und sei ehrlich, wenn du etwas nicht weisst. Nervosität ist normal und zeigt, dass es dir wichtig ist. 🙂"
+    ],
+    "suggestions": [
+      "Warum Nathaniel?",
+      "Motivier mich"
+    ]
+  },
+  {
+    "tag": "motivation",
+    "patterns": [
+      "Ich bin müde",
+      "Ich habe keine Motivation",
+      "Motivier mich",
+      "Ich bin gestresst",
+      "Gib mir Motivation",
+      "Ich schaffe das nicht",
+      "Ich habe einen schlechten Tag"
+    ],
+    "responses": [
+      "Kleine Schritte zählen auch! Nimm dir eine einzige Aufgabe vor, mach sie fertig und gönn dir danach eine Pause. 💪",
+      "Jeder Profi war mal Anfänger. Was heute schwer ist, ist in ein paar Wochen Routine.",
+      "Kurz durchatmen, ein Glas Wasser trinken, dann weiter. Du schaffst das!"
+    ],
+    "suggestions": [
+      "Erzähl einen Witz"
+    ]
+  },
+  {
+    "tag": "wetter_frage",
+    "patterns": [
+      "Wie wird das Wetter morgen?",
+      "Wie ist das Wetter heute?",
+      "Regnet es morgen?",
+      "Wie warm ist es draussen?",
+      "Scheint heute die Sonne?",
+      "Brauche ich einen Regenschirm?"
+    ],
+    "responses": [
+      "Ich habe keinen Zugriff auf Live-Wetterdaten. Aber Nathaniel hat dafür eine eigene Weather App gebaut, mit aktueller Vorhersage für jeden Ort! 🌤️"
+    ],
+    "suggestions": [
+      "Weather App"
+    ]
+  },
+  {
+    "tag": "wuerfel",
+    "patterns": [
+      "Wirf einen Würfel",
+      "Würfle für mich",
+      "Würfeln",
+      "Gib mir eine Zahl von 1 bis 6",
+      "Kannst du würfeln?"
+    ],
+    "responses": [],
+    "action": "wuerfel"
+  },
+  {
+    "tag": "muenze",
+    "patterns": [
+      "Wirf eine Münze",
+      "Kopf oder Zahl?",
+      "Münzwurf",
+      "Entscheide für mich",
+      "Ja oder nein?"
+    ],
+    "responses": [],
+    "action": "muenze"
+  }
+]

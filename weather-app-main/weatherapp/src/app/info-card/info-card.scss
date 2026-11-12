@@ -1,0 +1,26 @@
+.info-card {
+    background-color: hsla(232, 13%, 33%, 0.619);
+    border-radius: 12px;
+    padding: 1.2vh 1.5vw;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.info-label {
+    margin-top: 0.5vh;
+    color: hsla(0, 7%, 97%, 0.767);
+    font-size: 2.5vh;
+    font-family:'Times New Roman', Times, serif;
+}
+
+.info-value {
+    margin-top: 1vh;
+    color: rgba(255, 255, 255, 0.605);
+    font-size: 2vh;
+    font-family:'Times New Roman', Times, serif;
+}
+
+:host {
+    flex: 1;
+}

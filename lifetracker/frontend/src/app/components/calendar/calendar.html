@@ -1,0 +1,112 @@
+<div class="calendar-page">
+  <div class="page-header">
+    <div>
+      <h2>Kalender 📅</h2>
+      <p class="subtitle">Deine Termine im Überblick</p>
+    </div>
+  </div>
+
+  <div class="grid-row">
+    <!-- Calendar Grid -->
+    <div class="glass-card calendar-card">
+      <div class="month-nav">
+        <button class="btn btn-ghost" (click)="prevMonth()">←</button>
+        <span class="month-label">{{ monthLabel }}</span>
+        <button class="btn btn-ghost" (click)="nextMonth()">→</button>
+      </div>
+
+      <div class="cal-grid">
+        @for (wd of weekDays; track wd) {
+          <div class="cal-header">{{ wd }}</div>
+        }
+        @for (day of days; track day.date) {
+          <div
+            class="cal-day"
+            [class.other-month]="!day.isCurrentMonth"
+            [class.today]="day.isToday"
+            [class.selected]="selectedDate === day.date"
+            [class.has-events]="day.events.length > 0"
+            (click)="selectDay(day)"
+          >
+            <span class="cal-day-num">{{ day.day }}</span>
+            @if (day.events.length > 0) {
+              <div class="cal-dots">
+                @for (e of day.events.slice(0, 3); track e.id) {
+                  <span class="cal-dot" [style.background]="e.color"></span>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Day Detail -->
+    <div class="glass-card day-panel">
+      @if (selectedDate) {
+        <div class="panel-header">
+          <h3>{{ selectedDateLabel }}</h3>
+          <button class="btn btn-sm btn-primary" (click)="openAddForm()">+ Termin</button>
+        </div>
+
+        @if (showAddForm) {
+          <div class="add-event-form">
+            <div class="form-group">
+              <label>Titel</label>
+              <input type="text" [(ngModel)]="newTitle" placeholder="Termin-Name..." />
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Uhrzeit</label>
+                <input type="time" [(ngModel)]="newTime" />
+              </div>
+              <div class="form-group flex-1">
+                <label>Farbe</label>
+                <div class="color-row">
+                  @for (c of eventColors; track c) {
+                    <span class="color-dot" [style.background]="c" [class.selected]="newColor === c" (click)="newColor = c"></span>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Notizen</label>
+              <input type="text" [(ngModel)]="newDescription" placeholder="Optional..." />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-sm btn-primary" (click)="saveEvent()" [disabled]="!newTitle.trim()">Speichern</button>
+              <button class="btn btn-sm btn-ghost" (click)="showAddForm = false">Abbrechen</button>
+            </div>
+          </div>
+        }
+
+        @if (selectedEvents.length === 0 && !showAddForm) {
+          <p class="empty-text">Keine Termine an diesem Tag.</p>
+        }
+
+        <div class="event-list">
+          @for (event of selectedEvents; track event.id) {
+            <div class="event-item">
+              <div class="event-color-bar" [style.background]="event.color"></div>
+              <div class="event-info">
+                <span class="event-title">{{ event.title }}</span>
+                @if (event.event_time) {
+                  <span class="event-time">{{ event.event_time }} Uhr</span>
+                }
+                @if (event.description) {
+                  <span class="event-desc">{{ event.description }}</span>
+                }
+              </div>
+              <button class="btn-icon" (click)="deleteEvent(event.id)">🗑</button>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="no-selection">
+          <span class="no-icon">👈</span>
+          <p>Klicke auf einen Tag um Termine zu sehen oder hinzuzufügen.</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

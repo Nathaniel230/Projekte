@@ -1,0 +1,243 @@
+<div class="flashcards">
+  <!-- OVERVIEW -->
+  @if (view === 'overview') {
+    <div class="page-header">
+      <div>
+        <h2>Lernkarten 🧠</h2>
+        <p class="subtitle">Spaced Repetition für maximalen Lernerfolg</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" (click)="startStudyAll()">▶ Alle lernen</button>
+        <button class="btn btn-secondary" (click)="openAddDeck()">+ Neues Deck</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="glass-card stat-card">
+        <span class="stat-icon">📚</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ svc.getTotalCards() }}</span>
+          <span class="stat-label">Karten gesamt</span>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-icon">✅</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ svc.getReviewedToday() }}</span>
+          <span class="stat-label">Gelernt</span>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-icon">🎯</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ svc.getSuccessRate() }}%</span>
+          <span class="stat-label">Erfolgsquote</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-title">Deine Decks</h3>
+    @if (svc.decks.length === 0) {
+      <div class="glass-card empty-state">
+        <span class="empty-icon">📦</span>
+        <h3>Noch keine Decks vorhanden</h3>
+        <p>Erstelle ein neues Deck oder lade Beispiel-Decks mit Hauptstädten, Programmierung, Englisch und Französisch.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" (click)="seedDecks()" [disabled]="seeding">
+            {{ seeding ? 'Wird geladen...' : '📚 Beispiel-Decks laden' }}
+          </button>
+          <button class="btn btn-secondary" (click)="openAddDeck()">+ Eigenes Deck</button>
+        </div>
+      </div>
+    } @else {
+      <div class="deck-grid">
+        @for (deck of svc.decks; track deck.id) {
+          <div class="glass-card deck-card">
+            <div class="deck-header">
+              <div class="deck-color" [style.background]="deck.color"></div>
+              <div class="deck-info">
+                <span class="deck-name">{{ deck.name }}</span>
+                <span class="deck-count">{{ deck.cards.length }} Karten</span>
+              </div>
+              <div class="deck-progress-ring">
+                <span>{{ svc.getDeckProgress(deck) }}%</span>
+              </div>
+            </div>
+            <div class="deck-actions">
+              <button class="btn btn-sm btn-primary" (click)="startStudy(deck)">Lernen</button>
+              <button class="btn btn-sm btn-secondary" (click)="openAddCard(deck.id)">+ Karte</button>
+              <button class="btn btn-sm btn-ghost" (click)="openManage(deck)">Verwalten</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+
+  <!-- STUDY MODE -->
+  @if (view === 'study') {
+    <div class="page-header">
+      <div>
+        <h2>{{ selectedDeck ? selectedDeck.name : 'Alle Decks' }}</h2>
+        <p class="subtitle">{{ currentCardIndex }} / {{ reviewCards.length }} Karten</p>
+      </div>
+      <button class="btn btn-ghost" (click)="backToOverview()">← Zurück</button>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+
+    @if (currentCard) {
+      <div class="study-area">
+        <div class="flashcard" [class.flipped]="isFlipped" (click)="flipCard()">
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="card-label">Frage</span>
+              <p class="card-text">{{ currentCard.front }}</p>
+              <span class="card-hint">Klicke zum Umdrehen</span>
+            </div>
+            <div class="card-back">
+              <span class="card-label">Antwort</span>
+              <p class="card-text">{{ currentCard.back }}</p>
+            </div>
+          </div>
+        </div>
+
+        @if (isFlipped) {
+          <div class="card-actions">
+            <button class="btn btn-wrong" (click)="rateCard('wrong')">✗ Nochmal</button>
+            <button class="btn btn-okay" (click)="rateCard('okay')">~ Okay</button>
+            <button class="btn btn-correct" (click)="rateCard('correct')">✓ Gewusst!</button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="glass-card done-card">
+        <span class="done-emoji">🎉</span>
+        <h3>Geschafft!</h3>
+        @if (wrongCards.length > 0) {
+          <p>Du hattest <strong>{{ wrongCards.length }}</strong> {{ wrongCards.length === 1 ? 'Karte' : 'Karten' }} falsch.</p>
+          <div class="done-actions">
+            <button class="btn btn-wrong" (click)="retryWrongCards()">🔄 Falsche wiederholen ({{ wrongCards.length }})</button>
+            <button class="btn btn-primary" (click)="backToOverview()">Zurück zur Übersicht</button>
+          </div>
+        } @else {
+          <p>Perfekt! Alle Karten richtig beantwortet.</p>
+          <button class="btn btn-primary" (click)="backToOverview()">Zurück zur Übersicht</button>
+        }
+      </div>
+    }
+  }
+
+  <!-- ADD CARD -->
+  @if (view === 'add-card') {
+    <div class="page-header">
+      <div>
+        <h2>Neue Karte ➕</h2>
+        <p class="subtitle">Erstelle eine neue Lernkarte</p>
+      </div>
+      <button class="btn btn-ghost" (click)="backToOverview()">← Zurück</button>
+    </div>
+
+    <div class="glass-card form-card">
+      <div class="form-group">
+        <label>Deck</label>
+        <select [(ngModel)]="newCardDeckId">
+          @for (deck of svc.decks; track deck.id) {
+            <option [ngValue]="deck.id">{{ deck.name }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Frage (Vorderseite)</label>
+        <textarea [(ngModel)]="newCardFront" placeholder="z.B. Was ist ein Interface in TypeScript?" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Antwort (Rückseite)</label>
+        <textarea [(ngModel)]="newCardBack" placeholder="z.B. Ein Interface definiert die Struktur eines Objekts..." rows="3"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" (click)="saveCard()" [disabled]="!newCardFront.trim() || !newCardBack.trim()">Karte speichern</button>
+        <button class="btn btn-secondary" (click)="backToOverview()">Abbrechen</button>
+      </div>
+    </div>
+  }
+
+  <!-- ADD DECK -->
+  @if (view === 'add-deck') {
+    <div class="page-header">
+      <div>
+        <h2>Neues Deck 📦</h2>
+        <p class="subtitle">Erstelle ein neues Kartendeck</p>
+      </div>
+      <button class="btn btn-ghost" (click)="backToOverview()">← Zurück</button>
+    </div>
+
+    <div class="glass-card form-card">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" [(ngModel)]="newDeckName" placeholder="z.B. React, Python, Mathe..." />
+      </div>
+      <div class="form-group">
+        <label>Farbe</label>
+        <div class="color-picker">
+          @for (color of deckColors; track color) {
+            <div
+              class="color-option"
+              [style.background]="color"
+              [class.selected]="newDeckColor === color"
+              (click)="newDeckColor = color"
+            ></div>
+          }
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" (click)="saveDeck()" [disabled]="!newDeckName.trim()">Deck erstellen</button>
+        <button class="btn btn-secondary" (click)="backToOverview()">Abbrechen</button>
+      </div>
+    </div>
+  }
+
+  <!-- MANAGE DECK -->
+  @if (view === 'manage' && selectedDeck) {
+    <div class="page-header">
+      <div>
+        <h2>{{ selectedDeck.name }}</h2>
+        <p class="subtitle">{{ selectedDeck.cards.length }} Karten</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-secondary" (click)="openAddCard(selectedDeck.id)">+ Karte</button>
+        <button class="btn btn-sm btn-danger" (click)="deleteDeck(selectedDeck.id)">Deck löschen</button>
+        <button class="btn btn-ghost" (click)="backToOverview()">← Zurück</button>
+      </div>
+    </div>
+
+    <div class="manage-list">
+      @for (card of selectedDeck.cards; track card.id) {
+        <div class="glass-card manage-card">
+          <div class="manage-card-content">
+            <div class="manage-front">
+              <span class="manage-label">F:</span>
+              <span>{{ card.front }}</span>
+            </div>
+            <div class="manage-back">
+              <span class="manage-label">A:</span>
+              <span>{{ card.back }}</span>
+            </div>
+          </div>
+          <div class="manage-meta">
+            <span class="difficulty-badge" [class]="card.difficulty">{{ card.difficulty }}</span>
+            <button class="btn btn-sm btn-danger" (click)="deleteCard(card.id)">✕</button>
+          </div>
+        </div>
+      }
+      @if (selectedDeck.cards.length === 0) {
+        <div class="glass-card empty-card">
+          <p>Noch keine Karten in diesem Deck.</p>
+          <button class="btn btn-primary" (click)="openAddCard(selectedDeck.id)">Erste Karte erstellen</button>
+        </div>
+      }
+    </div>
+  }
+</div>

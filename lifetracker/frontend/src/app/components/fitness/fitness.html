@@ -1,0 +1,184 @@
+<div class="fitness">
+  @if (view === 'overview') {
+    <div class="page-header">
+      <div>
+        <h2>Fitness 💪</h2>
+        <p class="subtitle">Dein Training im Überblick</p>
+      </div>
+      <button class="btn btn-primary" (click)="openLog()">+ Workout eintragen</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="glass-card stat-card">
+        <span class="stat-icon">🏋️</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ svc.getWorkoutsThisMonth() }}</span>
+          <span class="stat-label">Workouts diesen Monat</span>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-icon">❌</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ svc.getMissedDays() }}</span>
+          <span class="stat-label">Tage gefehlt (diese Woche)</span>
+        </div>
+      </div>
+      <div class="glass-card stat-card">
+        <span class="stat-icon">⏱️</span>
+        <div class="stat-info">
+          <span class="stat-value">{{ (svc.getTrainingTimeThisMonth() / 60).toFixed(1) }}h</span>
+          <span class="stat-label">Trainingszeit diesen Monat</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-row">
+      <div class="glass-card">
+        <h3>Letzte Workouts</h3>
+        @if (svc.workouts.length === 0) {
+          <p class="empty-text">Noch keine Workouts eingetragen.</p>
+        } @else {
+          <div class="workout-list">
+            @for (w of svc.workouts; track w.id) {
+              <div class="workout-item">
+                <div class="workout-icon">{{ w.name.charAt(0) }}</div>
+                <div class="workout-info">
+                  <span class="workout-name">{{ w.name }}</span>
+                  <span class="workout-meta">{{ formatDate(w.workout_date) }} — {{ w.duration_minutes }} Min</span>
+                  @if (w.exercises.length > 0) {
+                    <span class="workout-exercises">{{ w.exercises.length }} Übungen</span>
+                  }
+                </div>
+                <button class="btn-icon" (click)="deleteWorkout(w.id)">🗑</button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="right-col">
+        <div class="glass-card">
+          <h3>Wochenplan</h3>
+          <div class="week-plan">
+            @for (day of svc.plan; track day.day_of_week) {
+              <div class="day" (click)="startEditDay(day)">
+                <span class="day-name">{{ svc.getDayName(day.day_of_week) }}</span>
+                <span class="day-dot" [class.filled]="!day.is_rest && day.label" [class.rest]="day.is_rest"></span>
+                <span class="day-label">{{ day.is_rest ? 'Ruhe' : day.label }}</span>
+              </div>
+            }
+          </div>
+
+          @if (editingPlanDay !== null) {
+            <div class="plan-edit">
+              <h4>{{ svc.getDayName(editingPlanDay) }} bearbeiten</h4>
+              <label class="checkbox-row">
+                <input type="checkbox" [(ngModel)]="planEditRest" />
+                <span>Ruhetag</span>
+              </label>
+              @if (!planEditRest) {
+                <input type="text" [(ngModel)]="planEditLabel" placeholder="z.B. Push Day, Leg Day..." class="plan-input" />
+              }
+              <div class="plan-edit-actions">
+                <button class="btn btn-sm btn-primary" (click)="savePlanDay()">Speichern</button>
+                <button class="btn btn-sm btn-ghost" (click)="cancelEditDay()">Abbrechen</button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="glass-card">
+          <div class="section-header">
+            <h3>Persönliche Rekorde</h3>
+            <button class="btn btn-sm btn-secondary" (click)="showAddRecord = !showAddRecord">+ Neu</button>
+          </div>
+
+          @if (showAddRecord) {
+            <div class="record-add">
+              <input type="text" [(ngModel)]="newRecordName" placeholder="Übung (z.B. Bankdrücken)" />
+              <div class="record-add-row">
+                <input type="number" [(ngModel)]="newRecordWeight" placeholder="kg" />
+                <button class="btn btn-sm btn-primary" (click)="saveNewRecord()">Speichern</button>
+              </div>
+            </div>
+          }
+
+          <div class="records">
+            @for (r of svc.records; track r.id) {
+              <div class="record-item">
+                <span class="record-name">{{ r.exercise_name }}</span>
+                @if (editingRecordId === r.id) {
+                  <div class="record-edit">
+                    <input type="number" [(ngModel)]="editRecordWeight" class="record-input" />
+                    <span class="record-unit">kg</span>
+                    <button class="btn-icon" (click)="saveEditRecord(r)">✓</button>
+                  </div>
+                } @else {
+                  <div class="record-actions">
+                    <span class="record-value" (click)="startEditRecord(r)">{{ r.weight_kg }} kg</span>
+                    <button class="btn-icon small" (click)="deleteRecord(r.id)">✕</button>
+                  </div>
+                }
+              </div>
+            }
+            @if (svc.records.length === 0 && !showAddRecord) {
+              <p class="empty-text">Noch keine Rekorde.</p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (view === 'log') {
+    <div class="page-header">
+      <div>
+        <h2>Workout eintragen 🏋️</h2>
+        <p class="subtitle">Was hast du trainiert?</p>
+      </div>
+      <button class="btn btn-ghost" (click)="backToOverview()">← Zurück</button>
+    </div>
+
+    <div class="glass-card form-card">
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label>Workout-Name</label>
+          <input type="text" [(ngModel)]="newWorkout.name" placeholder="z.B. Push Day, Brust & Trizeps..." />
+        </div>
+        <div class="form-group small">
+          <label>Dauer (Min)</label>
+          <input type="number" [(ngModel)]="newWorkout.duration_minutes" />
+        </div>
+        <div class="form-group small">
+          <label>Datum</label>
+          <input type="date" [(ngModel)]="newWorkout.workout_date" />
+        </div>
+      </div>
+
+      <h3>Übungen</h3>
+      @for (ex of newExercises; track $index; let i = $index) {
+        <div class="exercise-row">
+          <input type="text" [(ngModel)]="ex.exercise_name" placeholder="Übung" class="ex-name" />
+          <input type="number" [(ngModel)]="ex.sets_count" placeholder="Sets" class="ex-num" />
+          <span class="ex-sep">×</span>
+          <input type="number" [(ngModel)]="ex.reps" placeholder="Reps" class="ex-num" />
+          <span class="ex-sep">@</span>
+          <input type="number" [(ngModel)]="ex.weight_kg" placeholder="kg" class="ex-num" />
+          <span class="ex-sep">kg</span>
+          <button class="btn-icon" (click)="removeExerciseRow(i)">✕</button>
+        </div>
+      }
+      <button class="btn btn-sm btn-ghost add-exercise" (click)="addExerciseRow()">+ Übung hinzufügen</button>
+
+      <div class="form-group" style="margin-top: 16px">
+        <label>Notizen</label>
+        <textarea [(ngModel)]="newWorkout.notes" placeholder="Wie war das Training?" rows="2"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" (click)="saveWorkout()" [disabled]="!newWorkout.name.trim()">✓ Workout speichern</button>
+        <button class="btn btn-secondary" (click)="backToOverview()">Abbrechen</button>
+      </div>
+    </div>
+  }
+</div>

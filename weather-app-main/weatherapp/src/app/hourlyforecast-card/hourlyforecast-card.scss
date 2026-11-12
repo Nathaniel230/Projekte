@@ -1,0 +1,32 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.hourly-card {
+    background-color: hsla(232, 13%, 33%, 0.619);
+    border-radius: 12px;
+    padding: 1vh 1vw;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hourly-time {
+    color: hsla(0, 7%, 97%, 0.841);
+    font-size: clamp(0.7rem, 0.9vw, 1rem);
+    flex: 1;
+    padding-left: 0.8vw;
+}
+
+.hourly-icon {
+    width: 1.5vw;
+    height: auto;
+}
+
+.hourly-temp {
+    color: white;
+    font-size: clamp(0.7rem, 0.9vw, 1rem);
+    font-weight: 600;
+}

@@ -1,0 +1,357 @@
+[
+  {
+    "tag": "ueber_nathaniel",
+    "patterns": [
+      "Wer ist Nathaniel?",
+      "Erzähl mir über Nathaniel",
+      "Wer hat dich gemacht?",
+      "Wer ist dein Entwickler?",
+      "Wer hat dich programmiert?",
+      "Stell Nathaniel vor",
+      "Wer steckt hinter dir?",
+      "Über den Entwickler",
+      "Wer ist Nathaniel eigentlich?",
+      "Was weisst du über Nathaniel?",
+      "Erzähl mir etwas über deinen Entwickler",
+      "Wer hat dich entwickelt?",
+      "Wer hat dich gebaut?",
+      "Kennst du Nathaniel?",
+      "Was macht Nathaniel?",
+      "Infos über Nathaniel",
+      "Wer ist dein Ersteller?",
+      "Erzähl mir über ihn"
+    ],
+    "responses": [
+      "Nathaniel ist ein angehender Informatiker in Ausbildung und hat mich programmiert. Er hat Projekte mit React, Angular, Flutter, Node.js und PHP umgesetzt."
+    ],
+    "more": "Er arbeitet gerne im ganzen Stack: vom Datenbankmodell über die REST-API bis zur Benutzeroberfläche. Dabei legt er Wert auf verständlichen Code und darauf, dass er jede Zeile erklären kann.",
+    "suggestions": [
+      "Zeig mir seine Projekte",
+      "Welche Technologien kann er?",
+      "Warum Nathaniel?"
+    ]
+  },
+  {
+    "tag": "skills",
+    "patterns": [
+      "Welche Technologien kann er?",
+      "Welche Programmiersprachen kann Nathaniel?",
+      "Was sind seine Skills?",
+      "Was kann Nathaniel?",
+      "Welche Sprachen beherrscht er?",
+      "Welche Frameworks kennt er?",
+      "Technische Fähigkeiten",
+      "Welche Programmiersprachen kann er?",
+      "Was kann er programmieren?",
+      "Welche Technologien beherrscht Nathaniel?",
+      "Mit welchen Technologien arbeitet er?",
+      "Kann er JavaScript?",
+      "Kennt er React und Angular?",
+      "Welche Datenbanken kennt er?",
+      "Was sind Nathaniels technischen Skills?",
+      "Welche Tools benutzt er?",
+      "Programmiersprachen von Nathaniel"
+    ],
+    "responses": [
+      "Frontend: JavaScript, TypeScript, React, Angular, HTML/CSS. Backend: Node.js mit Express, PHP. Mobile: Flutter/Dart. Datenbanken: MongoDB, MySQL, SQLite. Dazu Git, REST-APIs, JWT-Login und Tests mit Vitest."
+    ],
+    "suggestions": [
+      "Zeig mir seine Projekte",
+      "Warum Nathaniel?"
+    ]
+  },
+  {
+    "tag": "projekte",
+    "patterns": [
+      "Zeig mir seine Projekte",
+      "Welche Projekte hat er gemacht?",
+      "Was hat Nathaniel programmiert?",
+      "Projekte",
+      "Was hat er gebaut?",
+      "Portfolio",
+      "Welche Apps hat er entwickelt?",
+      "Liste seine Projekte auf",
+      "Was für Projekte hat er?",
+      "Zeig mir die Projekte",
+      "Welche Projekte gibt es?",
+      "Was hat Nathaniel entwickelt?",
+      "Erzähl mir von seinen Projekten",
+      "Welche Projekte hat Nathaniel programmiert?",
+      "Übersicht der Projekte",
+      "An was hat er gearbeitet?",
+      "Seine Projekte bitte",
+      "Was sind seine Projekte?"
+    ],
+    "responses": [
+      "Nathaniel hat diese Projekte gebaut:\n⚡ LifeTracker (Angular + PHP)\n🏐 VolleyTrack (React)\n🏆 VBC Walenstadt (Node.js + JavaScript)\n💰 CashFlow (Flutter)\n🌤️ Weather App (Angular + PHP)\n🐍 Snake Domino (JavaScript)\n🤖 und mich, NathAI!\nFrag mich zu einem davon."
+    ],
+    "suggestions": [
+      "LifeTracker",
+      "VolleyTrack",
+      "CashFlow",
+      "Snake",
+      "Weather App"
+    ]
+  },
+  {
+    "tag": "projekt_volleytrack",
+    "patterns": [
+      "VolleyTrack",
+      "Erzähl mir von VolleyTrack",
+      "Was ist VolleyTrack?",
+      "Das React Projekt",
+      "Volleyball Ligen App",
+      "Volleyball Statistiken",
+      "Erzähl mir vom VolleyTrack Projekt",
+      "Was kann VolleyTrack?",
+      "Wie funktioniert VolleyTrack?",
+      "Die React App",
+      "Volleyball Ligen und Tabellen",
+      "VolleyTrack React",
+      "Welche API nutzt VolleyTrack?",
+      "Projekt mit React und Volleyball Ligen",
+      "Was hat er mit React gemacht?",
+      "Welches Projekt ist mit React?",
+      "Woher kommen die Daten bei VolleyTrack?"
+    ],
+    "responses": [
+      "VolleyTrack ist eine React-App für internationale Volleyball-Ligen: Land wählen, Liga wählen, dann Teams, Tabelle, Resultate und Team-Statistiken sehen. Die Daten kommen live von der API-Sports Volleyball API."
+    ],
+    "more": "Technisch: React 19 mit Vite, React Router für die Seiten, eigene Komponenten wie GameCard und TeamModal, eine Error Boundary für Fehler und Tests mit Vitest und Testing Library.",
+    "suggestions": [
+      "Erzähl mehr",
+      "CashFlow",
+      "Zeig mir seine Projekte"
+    ]
+  },
+  {
+    "tag": "projekt_vbc",
+    "patterns": [
+      "VBC Walenstadt",
+      "Erzähl mir vom Volleyballclub Projekt",
+      "Das Trello Projekt",
+      "Modul 295",
+      "Spielerverwaltung",
+      "Was ist das VBC Projekt?",
+      "Backend Projekt mit Login",
+      "Erzähl mir vom VBC Walenstadt Projekt",
+      "Was ist VBC Walenstadt?",
+      "Das Volleyballclub Projekt",
+      "Die Webseite für den Volleyballclub",
+      "Projekt mit Express und MongoDB",
+      "Wie funktioniert die Spielerverwaltung?",
+      "Das Node.js Backend Projekt",
+      "Frontend und Backend Projekt",
+      "Projekt mit JWT Login",
+      "Was hat er mit Node.js gemacht?",
+      "Welches Projekt nutzt MongoDB?",
+      "Wie funktioniert der Login beim VBC Projekt?"
+    ],
+    "responses": [
+      "Für den VBC Walenstadt hat Nathaniel eine Webseite mit Spielerverwaltung gebaut: Login mit JWT, Teams (Herren/Damen), Spieler erstellen, bearbeiten und löschen sowie Matchberichte."
+    ],
+    "more": "Backend: Node.js mit Express und MongoDB (Mongoose), eine REST-API mit Middleware, die das Token prüft, und Passwörter, die mit bcrypt gehasht werden. Frontend: Vanilla JavaScript im MVC-Muster (Model, View, Controller) mit Hash-Routing.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Weather App",
+      "Zeig mir seine Projekte"
+    ]
+  },
+  {
+    "tag": "projekt_cashflow",
+    "patterns": [
+      "CashFlow",
+      "Erzähl mir von CashFlow",
+      "Die Flutter App",
+      "Finanz App",
+      "Modul 335",
+      "Mobile App",
+      "Budget App",
+      "Was ist CashFlow?",
+      "Erzähl mir vom CashFlow Projekt",
+      "Was kann CashFlow?",
+      "Wie funktioniert CashFlow?",
+      "Die App für Finanzen",
+      "Projekt mit Flutter",
+      "Die Handy App",
+      "App für Konten und Schulden",
+      "Flutter und Dart Projekt",
+      "Was ist die Finanz App?",
+      "Was hat er mit Flutter gemacht?",
+      "Welche Datenbank nutzt CashFlow?",
+      "Wo speichert CashFlow die Daten?",
+      "Läuft CashFlow auf dem Handy?"
+    ],
+    "responses": [
+      "CashFlow ist eine Flutter-App für Finanzen: Konten anlegen, Einnahmen und Ausgaben erfassen, Schulden verwalten und die Verteilung als Diagramm anzeigen. Die Daten liegen lokal in SQLite."
+    ],
+    "more": "Das Besondere ist das Zwei-Saldo-System: Jedes Konto hat einen echten Saldo und einen Saldo inklusive Schulden. Einnahmen und Ausgaben ändern beide, Schulden nur den zweiten. Die App läuft auf Android und Windows.",
+    "suggestions": [
+      "Erzähl mehr",
+      "VolleyTrack",
+      "Zeig mir seine Projekte"
+    ]
+  },
+  {
+    "tag": "projekt_wetter",
+    "patterns": [
+      "Weather App",
+      "Wetter App",
+      "Erzähl mir von der Wetter App",
+      "Das Angular Projekt",
+      "Wettervorhersage",
+      "Was ist die Weather App?",
+      "Erzähl mir von der Weather App",
+      "Wie funktioniert die Wetter App?",
+      "Was kann die Wetter App?",
+      "Projekt mit Angular",
+      "Projekt mit PHP und MySQL",
+      "Das Wetter Projekt",
+      "Angular und PHP Projekt",
+      "Wetter Vorhersage App",
+      "Was hat er mit Angular gemacht?",
+      "Welches Projekt nutzt PHP?",
+      "Woher kommen die Wetterdaten?",
+      "Was hat er mit PHP gemacht?"
+    ],
+    "responses": [
+      "Die Weather App zeigt das aktuelle Wetter, eine 7-Tage- und eine Stunden-Vorhersage für jeden Ort der Welt, mit Suchvorschlägen und umschaltbaren Einheiten (°C/°F, km/h/mph)."
+    ],
+    "more": "Frontend in Angular mit Signals, Backend in PHP. Das PHP holt die Daten von der Open-Meteo API und speichert sie in MySQL. Ist der Server nicht erreichbar, zeigt die App eine Fehlermeldung mit Retry-Button.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Open/Closed",
+      "Zeig mir seine Projekte"
+    ]
+  },
+  {
+    "tag": "projekt_openclosed",
+    "patterns": [
+      "Open/Closed",
+      "Openclosed",
+      "Das Gruppenprojekt",
+      "Öffnungszeiten Projekt",
+      "Erzähl mir vom Gruppenprojekt",
+      "iFrame Projekt",
+      "Teamprojekt",
+      "Erzähl mir von Open Closed",
+      "Was ist Open Closed?",
+      "Was hat er im Gruppenprojekt gemacht?",
+      "Projekt im Team",
+      "Das Projekt mit den Öffnungszeiten",
+      "Projekt mit Stripe",
+      "Welche Rolle hatte er im Gruppenprojekt?",
+      "Open Closed Gruppenprojekt",
+      "Was hat er mit Stripe gemacht?",
+      "Was war seine Aufgabe im Team?",
+      "Wie war die Arbeit im Team?"
+    ],
+    "responses": [
+      "Open/Closed ist ein Gruppenprojekt: Geschäfte können ihre Öffnungszeiten verwalten und als iFrame auf der eigenen Webseite einbetten. Dazu gibt es Benutzerverwaltung und einen Abo-Shop mit Stripe."
+    ],
+    "more": "Nathaniels Hauptaufgabe war die iFrame-Konfiguration: Kunden stellen Farben, Schrift und Zeitzone ein und bekommen einen Code zum Einbetten. Ausserdem hat er den Wochenplan gebaut, in dem die Öffnungszeiten eingetragen werden.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Zeig mir seine Projekte"
+    ]
+  },
+  {
+    "tag": "projekt_chatbot",
+    "patterns": [
+      "Erzähl mir von diesem Chatbot",
+      "Wie wurde NathAI gebaut?",
+      "Das Chatbot Projekt",
+      "Welche Technik nutzt der Chatbot?",
+      "Aufbau vom Chatbot",
+      "Wie wurde dieser Chatbot gebaut?",
+      "Wie ist der Chatbot aufgebaut?",
+      "Welche Technologien nutzt NathAI?",
+      "Wie wurde NathAI programmiert?",
+      "Erzähl mir vom Chatbot Projekt",
+      "Woraus besteht der Chatbot?",
+      "Mit was wurde der Chatbot gebaut?"
+    ],
+    "responses": [
+      "Ich bestehe aus drei Teilen: dem Tokenizer (Text → Wörter), dem Naive-Bayes-Modell (Wörter → Thema mit Wahrscheinlichkeit) und dem Chatbot, der Kontext, Rechner und Antworten verwaltet. Ein Express-Server stellt mich unter /api/chat bereit."
+    ],
+    "more": "Mein Wissen steht in einer JSON-Datei mit Beispielsätzen. Will Nathaniel mir etwas Neues beibringen, ergänzt er dort einen Eintrag. Beim nächsten Start bin ich neu trainiert.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Wie genau bist du?"
+    ]
+  },
+  {
+    "tag": "warum_nathaniel",
+    "patterns": [
+      "Warum sollten wir Nathaniel einstellen?",
+      "Warum Nathaniel?",
+      "Was sind seine Stärken?",
+      "Warum ist er ein guter Praktikant?",
+      "Was zeichnet ihn aus?",
+      "Wieso Nathaniel nehmen?",
+      "Warum soll ich Nathaniel nehmen?",
+      "Warum ist Nathaniel gut?",
+      "Was macht Nathaniel besonders?",
+      "Warum sollten wir ihn einstellen?",
+      "Was spricht für Nathaniel?",
+      "Ist Nathaniel ein guter Praktikant?",
+      "Warum ist er der Richtige für das Praktikum?",
+      "Was sind Nathaniels Stärken?",
+      "Überzeug mich von Nathaniel"
+    ],
+    "responses": [
+      "Weil er nicht nur Tutorials nachbaut, sondern eigene Projekte über den ganzen Stack umsetzt: Web, Mobile und Backend. Und weil er sogar seinen eigenen Chatbot mit KI programmiert hat. 😉"
+    ],
+    "more": "Er hat mit fünf verschiedenen Technologien gearbeitet (React, Angular, Flutter, Node.js, PHP), kennt Datenbanken (MongoDB, MySQL, SQLite), arbeitet im Team (Open/Closed) und schreibt Tests für seinen Code.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Welche Technologien kann er?"
+    ]
+  },
+  {
+    "tag": "projekt_lifetracker",
+    "patterns": [
+      "LifeTracker",
+      "Erzähl mir von LifeTracker",
+      "Was ist LifeTracker?",
+      "Das Dashboard Projekt",
+      "Was kann LifeTracker?",
+      "Das grösste Projekt",
+      "Projekt mit Weltkarte und Fitness",
+      "Wie funktioniert LifeTracker?",
+      "Life Tracker App",
+      "Was hat er mit Leaflet gemacht?"
+    ],
+    "responses": [
+      "LifeTracker ist ein persönliches Dashboard mit 8 Bereichen: Weltkarte, Fitness, Lernkarten, Skill-Tree, Finanzen, Tagebuch, Kalender und Übersicht. Jede Aktivität gibt XP, so steigt man im Level auf."
+    ],
+    "more": "Frontend in Angular 22 mit Lazy Loading und Auth-Guard, Backend in PHP mit MySQL. Login mit gehashten Passwörtern und Session-Cookie, überall Prepared Statements gegen SQL-Injection. Die Weltkarte nutzt die Bibliothek Leaflet.",
+    "suggestions": [
+      "Erzähl mehr",
+      "Snake",
+      "Zeig mir seine Projekte"
+    ]
+  },
+  {
+    "tag": "projekt_snake",
+    "patterns": [
+      "Snake",
+      "Snake Domino",
+      "Erzähl mir von Snake",
+      "Das Spiel",
+      "Hat er ein Spiel programmiert?",
+      "Was ist Snake Domino?",
+      "Das Canvas Projekt",
+      "Welche Spiele hat er gemacht?"
+    ],
+    "responses": [
+      "Snake Domino ist Snake im Browser, mit Superphasen (Futter ist 5 oder 10 Punkte wert), Extra-Leben, Hindernissen, einem langsamen Modus und einer Bestenliste. Gebaut mit Vanilla JavaScript und Canvas."
+    ],
+    "more": "Beim Überarbeiten hat Nathaniel zwei Bugs behoben: einen Absturz, wenn die Schlange mit Extra-Leben zu kurz war, und den klassischen Snake-Bug, bei dem man mit zwei schnellen Tastendrücken rückwärts in sich selbst fahren konnte.",
+    "suggestions": [
+      "Erzähl mehr",
+      "LifeTracker",
+      "Zeig mir seine Projekte"
+    ]
+  }
+]

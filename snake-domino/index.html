@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Snake Domino</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="game.js" defer></script>
+</head>
+
+<body>
+  <div class="layout">
+    <!-- LEFT: LEADERBOARD -->
+    <div class="sidebar">
+      <h3>Bestenliste</h3>
+      <div class="leaderboard versteckt"></div>
+    </div>
+
+    <!-- CENTER: GAME -->
+    <div class="gameArea">
+      <p class="punkte">Punkte: 0</p>
+      <p class="leben">Leben: 1</p>
+      <p class="superPhase verstecktSuperPhase">Superphase: 0s übrig.</p>
+
+      <div class="center">
+        <canvas id="game"></canvas>
+        <h1 class="nachrichten versteckt"></h1>
+        <div class="spielerEingabe versteckt">
+          <label>Wie heisst du?</label><br />
+          <input class="spielerEingabeName" type="text" />
+          <button class="spielerEingabeSenden">Senden</button>
+        </div>
+      </div>
+
+      <div class="handysteuerung">
+        <button class="handyKnopf">←</button>
+        <button class="handyKnopf">→</button>
+        <button class="handyKnopf">↑</button>
+        <button class="handyKnopf">↓</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: LEGEND -->
+    <div class="legende">
+      <h3>Legende</h3>
+      <p class="steuerung">Pfeiltasten: steuern · Esc: Pause</p>
+      <strong>🐍 Schlangenfarben</strong>
+      <ul>
+        <li><span class="farbe lime"></span> Normal</li>
+        <li><span class="farbe orange"></span> Langsam</li>
+        <li><span class="farbe cyan"></span> Superphase</li>
+        <li><span class="farbe magenta"></span> Super + Langsam</li>
+      </ul>
+
+      <strong>🎯 Feldfarben</strong>
+      <ul>
+        <li><span class="farbe red"></span> 1 Punkt Futter</li>
+        <li><span class="farbe yellow"></span> 5 Punkte Futter</li>
+        <li><span class="farbe white"></span> 10 Punkte Futter</li>
+        <li><span class="farbe pink"></span> Extra-Leben</li>
+        <li><span class="farbe blue"></span> Spezialfutter (verlangsamt)</li>
+        <li><span class="farbe brown xbox">X</span> Hindernis</li>
+      </ul>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "nathai-chatbot",
+  "version": "1.0.0",
+  "description": "Chatbot mit selbst programmierter KI (Naive Bayes), ohne externe API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "evaluate": "node evaluate.js"
+  },
+  "author": "Nathaniel",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
