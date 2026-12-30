@@ -67,6 +67,7 @@ Braucht die lokale MongoDB (Windows-Dienst "MongoDB").
 ```bash
 # Terminal 1 – Backend
 cd "Frontend Backend Modul Projekt Volleyball/2a-m295-trello-backend-Nathaniel230"
+cp config.env.example config.env   # Vorlage kopieren und in config.env umbenennen, Werte bei Bedarf anpassen
 npm install
 npm run seed       # Demo-Daten, Login: demo@vbc.ch / demo123
 npm run dev        # http://localhost:3000
@@ -91,8 +92,12 @@ flutter test
 
 ## Weather App (Angular + PHP)
 
-1. XAMPP: Apache und MySQL starten (PHP-Backend liegt in `C:\xampp\htdocs\wetterapp-api`)
-2. Frontend:
+1. Backend: Ordner `weather-app-main/api` nach `C:\xampp\htdocs\wetterapp-api` kopieren
+2. XAMPP: Apache und MySQL starten (falls nötig vorher als Admin `Stop-Service MySQL80`)
+3. Datenbank importieren: `weather-app-main/api/database.sql` in phpMyAdmin importieren
+   (oder `C:\xampp\mysql\bin\mysql.exe -u root < weather-app-main/api/database.sql`).
+   Optional mit Daten für 25 Schweizer Städte füllen: `C:\xampp\php\php.exe C:\xampp\htdocs\wetterapp-api\prefill.php`
+4. Frontend:
 
 ```bash
 cd weather-app-main/weatherapp
